@@ -1,0 +1,10 @@
+# Bouwresultaten
+bin/
+obj/
+
+# Persoonlijke instellingen van Visual Studio
+.vs/
+*.user
+
+# Logbestanden van de applicatie
+Logs/
