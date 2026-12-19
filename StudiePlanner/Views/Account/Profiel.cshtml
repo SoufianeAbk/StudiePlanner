@@ -1,0 +1,22 @@
+@model ProfielViewModel
+@{
+    ViewData["Title"] = "Mijn profiel";
+}
+
+<h1>Mijn profiel</h1>
+<p>Ingelogd als @User.Identity?.Name</p>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Profiel" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <partial name="_ProfielVelden" />
+            <button type="submit" class="btn btn-primary">Opslaan</button>
+            <a asp-action="ChangePassword">Wachtwoord wijzigen</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

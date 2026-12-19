@@ -1,0 +1,13 @@
+@model EmailViewModel
+@{
+    ViewData["Title"] = "Bevestigingsmail opnieuw versturen";
+}
+
+<h1>Bevestigingsmail opnieuw versturen</h1>
+<p>Vul je e-mailadres in. Je ontvangt dan een nieuwe link om het te bevestigen.</p>
+
+<partial name="_EmailFormulier" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

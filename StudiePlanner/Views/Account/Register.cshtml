@@ -1,0 +1,36 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Registreren";
+}
+
+<h1>Registreren</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <partial name="_ProfielVelden" />
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Wachtwoord" class="form-label"></label>
+                <input asp-for="Wachtwoord" class="form-control" autocomplete="new-password" aria-describedby="wachtwoordregels" />
+                <div id="wachtwoordregels" class="form-text">Minstens 6 tekens, met een hoofdletter, een kleine letter, een cijfer en een leesteken.</div>
+                <span asp-validation-for="Wachtwoord" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="WachtwoordBevestiging" class="form-label"></label>
+                <input asp-for="WachtwoordBevestiging" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="WachtwoordBevestiging" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Registreren</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

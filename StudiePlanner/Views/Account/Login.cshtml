@@ -1,0 +1,38 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Inloggen";
+}
+
+<h1>Inloggen</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Wachtwoord" class="form-label"></label>
+                <input asp-for="Wachtwoord" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Wachtwoord" class="text-danger"></span>
+            </div>
+            <div class="mb-3 form-check">
+                <input asp-for="IngelogdBlijven" class="form-check-input" />
+                <label asp-for="IngelogdBlijven" class="form-check-label"></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Inloggen</button>
+        </form>
+        <p class="mt-3">
+            <a asp-action="ForgotPassword">Wachtwoord vergeten?</a><br />
+            <a asp-action="ResendConfirmation">Bevestigingsmail opnieuw versturen</a><br />
+            <a asp-action="Register">Nog geen account? Registreer je hier</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

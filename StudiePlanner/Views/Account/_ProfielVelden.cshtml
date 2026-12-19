@@ -1,0 +1,22 @@
+@model ProfielViewModel
+
+<div class="mb-3">
+    <label asp-for="Voornaam" class="form-label"></label>
+    <input asp-for="Voornaam" class="form-control" autocomplete="given-name" />
+    <span asp-validation-for="Voornaam" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Achternaam" class="form-label"></label>
+    <input asp-for="Achternaam" class="form-control" autocomplete="family-name" />
+    <span asp-validation-for="Achternaam" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Opleiding" class="form-label"></label>
+    <input asp-for="Opleiding" class="form-control" />
+    <span asp-validation-for="Opleiding" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Studiejaar" class="form-label"></label>
+    <input asp-for="Studiejaar" class="form-control" />
+    <span asp-validation-for="Studiejaar" class="text-danger"></span>
+</div>
