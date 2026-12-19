@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - StudiePlanner</title>
+    <link rel="icon" type="image/svg+xml" href="~/leeg.svg" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StudiePlanner.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">StudiePlanner</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Menu openen of sluiten">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div id="menu" class="navbar-collapse collapse">
+                    @* Elke gebruiker ziet enkel de onderdelen die bij de eigen rol horen *@
+                    <ul class="navbar-nav flex-grow-1">
+                        @if (User.IsInRole(Rollen.Student))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Vakken" asp-action="Index">Vakken</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Opdrachten" asp-action="Index">Opdrachten</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Studiesessies" asp-action="Index">Studiesessies</a></li>
+                        }
+                        @if (User.IsInRole(Rollen.Begeleider) || User.IsInRole(Rollen.Admin))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Studenten" asp-action="Index">Studenten</a></li>
+                        }
+                        @if (User.IsInRole(Rollen.Admin))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Gebruikers" asp-action="Index">Gebruikers</a></li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Profiel">Mijn profiel</a></li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="nav-link btn btn-link">Uitloggen</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Registreren</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Inloggen</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @if (TempData["Melding"] is string melding)
+            {
+                <div class="alert alert-success" role="status">@melding</div>
+            }
+            @if (TempData["Fout"] is string fout)
+            {
+                <div class="alert alert-danger" role="alert">@fout</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">&copy; 2026 - StudiePlanner</div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

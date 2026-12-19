@@ -1,0 +1,12 @@
+@model Urgentie
+@{
+    // Elke urgentie krijgt overal in de website dezelfde kleur
+    var kleur = Model switch
+    {
+        Urgentie.TeLaat => "bg-danger",
+        Urgentie.Dringend => "bg-warning text-dark",
+        Urgentie.Afgerond => "bg-success",
+        _ => "bg-secondary"
+    };
+}
+<span class="badge @kleur">@ViewData.TemplateInfo.FormattedModelValue</span>
