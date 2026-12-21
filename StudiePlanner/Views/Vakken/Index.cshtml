@@ -1,0 +1,38 @@
+@model IEnumerable<Vak>
+@{
+    ViewData["Title"] = "Vakken";
+}
+
+<h1>Vakken</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Vak toevoegen</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Naam)</th>
+            <th>@Html.DisplayNameFor(model => model.Code)</th>
+            <th>@Html.DisplayNameFor(model => model.Studiepunten)</th>
+            <th>@Html.DisplayNameFor(model => model.Semester)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var vak in Model)
+        {
+            <tr>
+                <td>@vak.Naam</td>
+                <td>@vak.Code</td>
+                <td>@vak.Studiepunten</td>
+                <td>@vak.Semester</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@vak.Id">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@vak.Id">Bewerken</a> |
+                    <a asp-action="Delete" asp-route-id="@vak.Id">Verwijderen</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
