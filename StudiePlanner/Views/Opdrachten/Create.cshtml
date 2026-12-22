@@ -1,0 +1,18 @@
+@model Opdracht
+@{
+    ViewData["Title"] = "Opdracht toevoegen";
+}
+
+<h1>Opdracht toevoegen</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post">
+            <partial name="_OpdrachtVelden" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

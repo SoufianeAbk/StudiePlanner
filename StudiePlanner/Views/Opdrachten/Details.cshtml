@@ -1,0 +1,35 @@
+@model Opdracht
+@{
+    ViewData["Title"] = Model.Titel;
+}
+
+<h1>@Model.Titel</h1>
+
+<partial name="_OpdrachtGegevens" />
+
+<h2 class="h4">Studiesessies</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Datum</th>
+            <th>Duur in minuten</th>
+            <th>Notitie</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sessie in Model.Studiesessies)
+        {
+            <tr>
+                <td>@sessie.Datum</td>
+                <td>@sessie.DuurInMinuten</td>
+                <td>@sessie.Notitie</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a class="btn btn-primary" asp-controller="Studiesessies" asp-action="Create" asp-route-opdrachtId="@Model.Id">Studiesessie toevoegen</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Bewerken</a> |
+    <a asp-action="Index">Terug naar het overzicht</a>
+</p>

@@ -1,0 +1,18 @@
+@model Opdracht
+@{
+    ViewData["Title"] = "Opdracht bewerken";
+}
+
+<h1>Opdracht bewerken</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <partial name="_OpdrachtVelden" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

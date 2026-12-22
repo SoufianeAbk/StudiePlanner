@@ -1,0 +1,16 @@
+@model Opdracht
+@{
+    ViewData["Title"] = "Opdracht verwijderen";
+}
+
+<h1>Opdracht verwijderen</h1>
+<p class="text-danger">
+    Ben je zeker? Ook de @Model.Studiesessies.Count studiesessies van deze opdracht worden verwijderd.
+</p>
+
+<partial name="_OpdrachtGegevens" />
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Verwijderen</button>
+    <a asp-action="Index">Terug naar het overzicht</a>
+</form>
