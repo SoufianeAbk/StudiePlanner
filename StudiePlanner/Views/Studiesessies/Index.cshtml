@@ -1,0 +1,37 @@
+@model IEnumerable<Studiesessie>
+@{
+    ViewData["Title"] = "Studiesessies";
+}
+
+<h1>Studiesessies</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Studiesessie toevoegen</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Datum)</th>
+            <th>@Html.DisplayNameFor(model => model.OpdrachtId)</th>
+            <th>@Html.DisplayNameFor(model => model.DuurInMinuten)</th>
+            <th>@Html.DisplayNameFor(model => model.Notitie)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sessie in Model)
+        {
+            <tr>
+                <td>@sessie.Datum</td>
+                <td>@sessie.OpdrachtTitel</td>
+                <td>@sessie.DuurInMinuten</td>
+                <td>@sessie.Notitie</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@sessie.Id">Bewerken</a> |
+                    <a asp-action="Delete" asp-route-id="@sessie.Id">Verwijderen</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

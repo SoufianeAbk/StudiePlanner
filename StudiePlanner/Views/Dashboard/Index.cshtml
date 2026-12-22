@@ -1,0 +1,37 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+<p>
+    Studietijd van de voorbije week:
+    <strong>@(Model.StudietijdInMinuten / 60) uur en @(Model.StudietijdInMinuten % 60) minuten</strong>
+</p>
+
+<h2 class="h4">Te late opdrachten</h2>
+<partial name="_OpdrachtenTabel" model="Model.TeLaat" />
+
+<h2 class="h4">Komende deadlines</h2>
+<partial name="_OpdrachtenTabel" model="Model.KomendeDeadlines" />
+
+<h2 class="h4">Voortgang per vak</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Vak</th>
+            <th>Afgerond</th>
+            <th>Voortgang</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var vak in Model.Voortgang)
+        {
+            <tr>
+                <td>@vak.VakNaam</td>
+                <td>@vak.Afgerond van @vak.Totaal</td>
+                <td>@vak.Percentage%</td>
+            </tr>
+        }
+    </tbody>
+</table>

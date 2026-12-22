@@ -1,0 +1,27 @@
+@model Studiesessie
+
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="OpdrachtId" class="form-label"></label>
+    <select asp-for="OpdrachtId" asp-items="@((SelectList)ViewData["Opdrachten"]!)" class="form-select">
+        <option value="">Kies een opdracht</option>
+    </select>
+    <span asp-validation-for="OpdrachtId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Datum" class="form-label"></label>
+    <input asp-for="Datum" class="form-control" />
+    <span asp-validation-for="Datum" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="DuurInMinuten" class="form-label"></label>
+    <input asp-for="DuurInMinuten" class="form-control" />
+    <span asp-validation-for="DuurInMinuten" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Notitie" class="form-label"></label>
+    <input asp-for="Notitie" class="form-control" />
+    <span asp-validation-for="Notitie" class="text-danger"></span>
+</div>
+<button type="submit" class="btn btn-primary">Opslaan</button>
+<a asp-action="Index">Terug naar het overzicht</a>
