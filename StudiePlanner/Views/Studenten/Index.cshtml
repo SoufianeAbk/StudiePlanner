@@ -1,0 +1,42 @@
+@model IEnumerable<StudentViewModel>
+@{
+    ViewData["Title"] = "Studenten";
+}
+
+<h1>Studenten</h1>
+
+<form asp-action="Index" method="get" class="row g-3 align-items-end mb-3">
+    <div class="col-md-4">
+        <label for="zoekterm" class="form-label">Zoeken op naam</label>
+        <input id="zoekterm" name="zoekterm" type="search" value="@ViewData["Zoekterm"]" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-outline-primary">Zoeken</button>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Naam)</th>
+            <th>@Html.DisplayNameFor(model => model.Opleiding)</th>
+            <th>@Html.DisplayNameFor(model => model.Studiejaar)</th>
+            <th>@Html.DisplayNameFor(model => model.AantalOpenstaand)</th>
+            <th>@Html.DisplayNameFor(model => model.AantalTeLaat)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Naam</td>
+                <td>@student.Opleiding</td>
+                <td>@student.Studiejaar</td>
+                <td>@student.AantalOpenstaand</td>
+                <td>@student.AantalTeLaat</td>
+                <td><a asp-action="Details" asp-route-id="@student.Id">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

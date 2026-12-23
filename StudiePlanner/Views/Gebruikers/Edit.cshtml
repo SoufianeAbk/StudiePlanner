@@ -1,0 +1,19 @@
+@model GebruikerViewModel
+@{
+    ViewData["Title"] = "Rollen wijzigen";
+}
+
+<h1>Rollen wijzigen</h1>
+<p>@Model.Naam (@Model.Email)</p>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    @foreach (var rol in Rollen.Alle)
+    {
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="rollen" value="@rol" id="@rol" checked="@Model.Rollen.Contains(rol)" />
+            <label class="form-check-label" for="@rol">@rol</label>
+        </div>
+    }
+    <button type="submit" class="btn btn-primary mt-3">Opslaan</button>
+    <a asp-action="Index">Terug naar het overzicht</a>
+</form>

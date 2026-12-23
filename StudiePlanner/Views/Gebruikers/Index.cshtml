@@ -1,0 +1,48 @@
+@model IEnumerable<GebruikerViewModel>
+@{
+    ViewData["Title"] = "Gebruikers";
+}
+
+<h1>Gebruikers</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Naam)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th>@Html.DisplayNameFor(model => model.Rollen)</th>
+            <th>@Html.DisplayNameFor(model => model.EmailBevestigd)</th>
+            <th>Status</th>
+            <th>@Html.DisplayNameFor(model => model.RegistratieDatum)</th>
+            <th>@Html.DisplayNameFor(model => model.LaatsteLogin)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var gebruiker in Model)
+        {
+            <tr>
+                <td>@gebruiker.Naam</td>
+                <td>@gebruiker.Email</td>
+                <td>@string.Join(", ", gebruiker.Rollen)</td>
+                <td>@(gebruiker.EmailBevestigd ? "Ja" : "Nee")</td>
+                <td>@(gebruiker.Geblokkeerd ? "Geblokkeerd" : "Actief")</td>
+                <td>@Html.DisplayFor(_ => gebruiker.RegistratieDatum)</td>
+                <td>@Html.DisplayFor(_ => gebruiker.LaatsteLogin)</td>
+                <td>
+                    @* Een Admin kan zichzelf niet blokkeren of de eigen rollen afnemen *@
+                    @if (gebruiker.Id != User.GetId())
+                    {
+                        <form asp-action="Blokkeren" asp-route-id="@gebruiker.Id" method="post">
+                            <a asp-action="Edit" asp-route-id="@gebruiker.Id">Rollen wijzigen</a>
+                            <input type="hidden" name="geblokkeerd" value="@(gebruiker.Geblokkeerd ? "false" : "true")" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                @(gebruiker.Geblokkeerd ? "Deblokkeren" : "Blokkeren")
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
