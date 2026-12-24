@@ -1,6 +1,6 @@
 # StudiePlanner
 
-Webapplicatie waarmee studenten hun vakken, opdrachten en studiesessies beheren en meteen zien welke deadlines dringend of te laat zijn. Een REST API biedt dezelfde functies aan een latere .NET MAUI-app.
+Webapplicatie waarmee studenten hun vakken, opdrachten en studiesessies beheren en meteen zien welke deadlines dringend of te laat zijn. Een REST API biedt dezelfde functies aan een .NET MAUI-app.
 
 Gemaakt met ASP.NET Core MVC (.NET 11), Razor, Entity Framework Core, Identity Framework en PostgreSQL (Supabase).
 
