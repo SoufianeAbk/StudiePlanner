@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 namespace StudiePlanner.Models;
 
 /// <summary>Studietijd die een student voor een opdracht gelogd heeft.</summary>
-public class Studiesessie
+public class Studiesessie : ZachtVerwijderbaar
 {
     public int Id { get; set; }
 

@@ -84,6 +84,7 @@ public class OpdrachtService(ApplicationDbContext context, ILogger<OpdrachtServi
         var opdracht = await GetByIdAsync(id, gebruikerId);
         if (opdracht is null) return false;
 
+        // De studiesessies zijn mee geladen en verdwijnen dus samen met de opdracht
         context.Opdrachten.Remove(opdracht);
         await context.SaveChangesAsync();
         logger.LogInformation("Opdracht {OpdrachtId} verwijderd door gebruiker {GebruikerId}", id, gebruikerId);

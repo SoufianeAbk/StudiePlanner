@@ -15,6 +15,58 @@
 <h2 class="h4">Komende deadlines</h2>
 <partial name="_OpdrachtenTabel" model="Model.KomendeDeadlines" />
 
+<h2 class="h4">Evenementen</h2>
+@if (!Model.Evenementen.Any())
+{
+    <p class="text-muted">Geen evenementen.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Datum</th>
+                <th>Evenement</th>
+                <th>Over</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var evenement in Model.Evenementen)
+            {
+                <tr class="@(evenement.Verlopen ? "text-muted" : "")">
+                    <td>@evenement.Datum.ToString("dddd d MMMM yyyy")</td>
+                    <td>@evenement.Titel</td>
+                    <td>
+                        @if (evenement.Verlopen)
+                        {
+                            <span class="badge bg-secondary">Verlopen</span>
+                        }
+                        else
+                        {
+                            @(evenement.DagenResterend switch
+                            {
+                                0 => "Vandaag",
+                                1 => "1 dag",
+                                var dagen => $"{dagen} dagen"
+                            })
+                        }
+                    </td>
+                    <td>
+                        @if (evenement.Verlopen)
+                        {
+                            <form asp-action="VerwijderEvenement" asp-route-id="@evenement.Id" method="post"
+                                  onsubmit="return confirm('Dit evenement verwijderen?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Verwijderen</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
 <h2 class="h4">Voortgang per vak</h2>
 <table class="table">
     <thead>

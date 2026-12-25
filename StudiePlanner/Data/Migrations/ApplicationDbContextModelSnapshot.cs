@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215172735_InitialCreate";
+    public override string LastMigrationId => "20261224150835_ZachtVerwijderenToevoegen";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -248,6 +248,36 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUsers", "studieplanner");
             });
 
+        modelBuilder.Entity("StudiePlanner.Models.Evenement", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<DateOnly>("Datum")
+                    .HasColumnType("date");
+
+                b.Property<string>("GebruikerId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Titel")
+                    .IsRequired()
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)");
+
+                b.Property<DateTime?>("VerwijderdOp")
+                    .HasColumnType("timestamp without time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("GebruikerId");
+
+                b.ToTable("Evenementen", "studieplanner");
+            });
+
         modelBuilder.Entity("StudiePlanner.Models.Opdracht", b =>
             {
                 var id = b.Property<int>("Id")
@@ -280,6 +310,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("VakId")
                     .HasColumnType("integer");
 
+                b.Property<DateTime?>("VerwijderdOp")
+                    .HasColumnType("timestamp without time zone");
+
                 b.HasKey("Id");
 
                 b.HasIndex("VakId");
@@ -307,6 +340,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("OpdrachtId")
                     .HasColumnType("integer");
+
+                b.Property<DateTime?>("VerwijderdOp")
+                    .HasColumnType("timestamp without time zone");
 
                 b.HasKey("Id");
 
@@ -342,6 +378,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("Studiepunten")
                     .HasColumnType("integer");
+
+                b.Property<DateTime?>("VerwijderdOp")
+                    .HasColumnType("timestamp without time zone");
 
                 b.HasKey("Id");
 
@@ -399,6 +438,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("StudiePlanner.Models.Evenement", b =>
+            {
+                b.HasOne("StudiePlanner.Models.ApplicationUser", "Gebruiker")
+                    .WithMany()
+                    .HasForeignKey("GebruikerId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Gebruiker");
             });
 
         modelBuilder.Entity("StudiePlanner.Models.Opdracht", b =>

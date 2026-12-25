@@ -7,6 +7,7 @@ public class DashboardViewModel
 {
     public List<Opdracht> TeLaat { get; set; } = [];
     public List<Opdracht> KomendeDeadlines { get; set; } = [];
+    public List<Evenement> Evenementen { get; set; } = [];
     public List<VakVoortgangViewModel> Voortgang { get; set; } = [];
     public int StudietijdInMinuten { get; set; }
 }

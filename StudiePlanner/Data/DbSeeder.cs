@@ -57,6 +57,7 @@ public class DbSeeder(
             await SeedVakkenAsync();
             await SeedOpdrachtenAsync();
             await SeedStudiesessiesAsync();
+            await SeedEvenementenAsync();
         }
         catch (Exception fout)
         {
@@ -120,7 +121,7 @@ public class DbSeeder(
 
     private async Task SeedVakkenAsync()
     {
-        if (await context.Vakken.AnyAsync()) return;
+        if (await context.Vakken.IgnoreQueryFilters().AnyAsync()) return;
 
         var studenten = await context.Users.Where(u => TestEmails.Contains(u.Email)).ToListAsync();
         foreach (var student in studenten)
@@ -139,7 +140,7 @@ public class DbSeeder(
 
     private async Task SeedOpdrachtenAsync()
     {
-        if (await context.Opdrachten.AnyAsync()) return;
+        if (await context.Opdrachten.IgnoreQueryFilters().AnyAsync()) return;
 
         // Elke deadline valt om 23:59
         var eindeVandaag = DateTime.Today.AddDays(1).AddMinutes(-1);
@@ -160,9 +161,20 @@ public class DbSeeder(
         await context.SaveChangesAsync();
     }
 
+    // Elke student krijgt de evenementen van dit studiejaar, ook een echte gebruiker
+    private async Task SeedEvenementenAsync()
+    {
+        if (await context.Evenementen.IgnoreQueryFilters().AnyAsync()) return;
+
+        foreach (var student in await userManager.GetUsersInRoleAsync(Rollen.Student))
+            context.Evenementen.AddRange(StandaardEvenementen.VoorGebruiker(student.Id));
+
+        await context.SaveChangesAsync();
+    }
+
     private async Task SeedStudiesessiesAsync()
     {
-        if (await context.Studiesessies.AnyAsync()) return;
+        if (await context.Studiesessies.IgnoreQueryFilters().AnyAsync()) return;
 
         var opdrachten = await context.Opdrachten
             .Where(o => TestEmails.Contains(o.Vak!.Gebruiker!.Email) && o.Status != OpdrachtStatus.NogTeStarten)

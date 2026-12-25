@@ -86,6 +86,7 @@ builder.Services.AddScoped<IVakService, VakService>();
 builder.Services.AddScoped<IOpdrachtService, OpdrachtService>();
 builder.Services.AddScoped<IStudiesessieService, StudiesessieService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IEvenementService, EvenementService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
 
 var app = builder.Build();

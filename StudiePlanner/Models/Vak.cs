@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 namespace StudiePlanner.Models;
 
 /// <summary>Vak van een student.</summary>
-public class Vak
+public class Vak : ZachtVerwijderbaar
 {
     public int Id { get; set; }
 

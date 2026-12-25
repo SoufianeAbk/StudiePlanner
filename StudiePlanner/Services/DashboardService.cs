@@ -5,7 +5,7 @@ using StudiePlanner.ViewModels;
 
 namespace StudiePlanner.Services;
 
-public class DashboardService(ApplicationDbContext context) : IDashboardService
+public class DashboardService(ApplicationDbContext context, IEvenementService evenementService) : IDashboardService
 {
     private const int AantalKomendeDeadlines = 5;
 
@@ -38,6 +38,7 @@ public class DashboardService(ApplicationDbContext context) : IDashboardService
         {
             TeLaat = openOpdrachten.Where(o => o.Urgentie == Urgentie.TeLaat).ToList(),
             KomendeDeadlines = openOpdrachten.Where(o => o.Urgentie != Urgentie.TeLaat).Take(AantalKomendeDeadlines).ToList(),
+            Evenementen = await evenementService.GetAllAsync(gebruikerId),
             Voortgang = await voortgang.ToListAsync(),
             StudietijdInMinuten = await context.Studiesessies
                 .Where(s => s.Opdracht!.Vak!.GebruikerId == gebruikerId)

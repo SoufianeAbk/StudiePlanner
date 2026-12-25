@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 namespace StudiePlanner.Models;
 
 /// <summary>Opdracht van een vak, met een deadline.</summary>
-public class Opdracht
+public class Opdracht : ZachtVerwijderbaar
 {
     // Een deadline binnen dit aantal dagen is dringend
     private const int DagenDringend = 3;

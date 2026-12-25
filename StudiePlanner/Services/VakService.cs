@@ -47,7 +47,11 @@ public class VakService(ApplicationDbContext context, ILogger<VakService> logger
 
     public async Task<bool> DeleteAsync(int id, string gebruikerId)
     {
-        var vak = await GetByIdAsync(id, gebruikerId);
+        // De opdrachten en studiesessies worden mee geladen, zodat ze samen met het vak verdwijnen
+        var vak = await context.Vakken
+            .Include(v => v.Opdrachten)
+            .ThenInclude(o => o.Studiesessies)
+            .FirstOrDefaultAsync(v => v.Id == id && v.GebruikerId == gebruikerId);
         if (vak is null) return false;
 
         context.Vakken.Remove(vak);

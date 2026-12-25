@@ -60,7 +60,7 @@ Zonder `Email:Host` worden e-mails tijdens de ontwikkeling niet verstuurd. De be
 
 | Rol | Toekenning | Rechten |
 | --- | --- | --- |
-| Student | Automatisch bij registratie | Eigen vakken, opdrachten, studiesessies en dashboard |
+| Student | Automatisch bij registratie | Eigen vakken, opdrachten, studiesessies, evenementen en dashboard |
 | Begeleider | Door een Admin | De planning van alle studenten raadplegen |
 | Admin | Door een Admin | Gebruikers beheren en de planning van alle studenten raadplegen |
 
@@ -78,6 +78,7 @@ Vraag met `POST /api/auth/login` een token op en stuur het mee in de header `Aut
 | `/api/opdrachten/{id}/status` | PATCH | Student |
 | `/api/studiesessies` en `/api/studiesessies/{id}` | GET, POST, PUT, DELETE | Student |
 | `/api/dashboard` | GET | Student |
+| `/api/evenementen` en `/api/evenementen/{id}` | GET, DELETE | Student |
 | `/api/studenten` en `/api/studenten/{id}` | GET | Begeleider, Admin |
 
 Tijdens de ontwikkeling staat de volledige OpenAPI-documentatie op https://localhost:7215/openapi/v1.json.
@@ -95,6 +96,7 @@ Tijdens de ontwikkeling staat de volledige OpenAPI-documentatie op https://local
 | Registratie, login, profiel en e-mailverificatie | `Services/AccountService.cs` |
 | E-mailservice | `Services/EmailSender.cs` |
 | Rollen toekennen en gebruikers blokkeren | `Services/GebruikerService.cs` |
+| Soft delete (verwijderde rijen blijven bewaard) | `Models/ZachtVerwijderbaar.cs`, `Data/ApplicationDbContext.cs` |
 | LINQ in methodesyntax | `Services/OpdrachtService.cs` |
 | LINQ in querysyntax | `Services/DashboardService.cs`, `Services/StudentService.cs` |
 | REST API | `Controllers/Api` |

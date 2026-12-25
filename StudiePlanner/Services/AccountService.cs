@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.AspNetCore.Identity;
+using StudiePlanner.Data;
 using StudiePlanner.Identity;
 using StudiePlanner.Models;
 using StudiePlanner.ViewModels;
@@ -7,6 +8,7 @@ using StudiePlanner.ViewModels;
 namespace StudiePlanner.Services;
 
 public class AccountService(
+    ApplicationDbContext context,
     UserManager<ApplicationUser> userManager,
     SignInManager<ApplicationUser> signInManager,
     IEmailSender emailSender,
@@ -31,8 +33,13 @@ public class AccountService(
 
         logger.LogInformation("Nieuw account geregistreerd voor {Email}", model.Email);
 
-        // Elke nieuwe gebruiker krijgt automatisch de rol Student
-        return await userManager.AddToRoleAsync(gebruiker, Rollen.Student);
+        // Elke nieuwe gebruiker krijgt automatisch de rol Student en de evenementen van dit studiejaar
+        var rolResultaat = await userManager.AddToRoleAsync(gebruiker, Rollen.Student);
+        if (!rolResultaat.Succeeded) return rolResultaat;
+
+        context.Evenementen.AddRange(StandaardEvenementen.VoorGebruiker(gebruiker.Id));
+        await context.SaveChangesAsync();
+        return rolResultaat;
     }
 
     public async Task<bool> SendConfirmationEmailAsync(string email)
