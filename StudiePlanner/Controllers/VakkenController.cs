@@ -1,14 +1,16 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using StudiePlanner.Identity;
 using StudiePlanner.Models;
+using StudiePlanner.Resources;
 using StudiePlanner.Services;
 
 namespace StudiePlanner.Controllers;
 
 /// <summary>Webpagina's waarop een student de eigen vakken beheert.</summary>
 [Authorize(Roles = Rollen.Student)]
-public class VakkenController(IVakService vakService) : Controller
+public class VakkenController(IVakService vakService, IStringLocalizer<SharedResource> T) : Controller
 {
     public async Task<IActionResult> Index() => View(await vakService.GetAllAsync(User.GetId()));
 
@@ -22,7 +24,7 @@ public class VakkenController(IVakService vakService) : Controller
         if (!ModelState.IsValid) return View(vak);
 
         await vakService.CreateAsync(vak, User.GetId());
-        TempData["Melding"] = "Het vak is toegevoegd.";
+        TempData["Melding"] = T["Het vak is toegevoegd."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -34,7 +36,7 @@ public class VakkenController(IVakService vakService) : Controller
         if (!ModelState.IsValid) return View(vak);
         if (!await vakService.UpdateAsync(id, vak, User.GetId())) return NotFound();
 
-        TempData["Melding"] = "Het vak is gewijzigd.";
+        TempData["Melding"] = T["Het vak is gewijzigd."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -45,7 +47,7 @@ public class VakkenController(IVakService vakService) : Controller
     {
         if (!await vakService.DeleteAsync(id, User.GetId())) return NotFound();
 
-        TempData["Melding"] = "Het vak is verwijderd.";
+        TempData["Melding"] = T["Het vak is verwijderd."].Value;
         return RedirectToAction(nameof(Index));
     }
 

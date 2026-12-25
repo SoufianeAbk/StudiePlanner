@@ -1,36 +1,36 @@
 @model OpdrachtenViewModel
 @{
-    ViewData["Title"] = "Opdrachten";
+    ViewData["Title"] = T["Opdrachten"].Value;
 }
 
-<h1>Opdrachten</h1>
+<h1>@T["Opdrachten"]</h1>
 
 <p>
-    <a class="btn btn-primary" asp-action="Create">Opdracht toevoegen</a>
+    <a class="btn btn-primary" asp-action="Create">@T["Opdracht toevoegen"]</a>
 </p>
 
 <form asp-action="Index" method="get" class="row g-3 align-items-end mb-3">
     <div class="col-md-3">
         <label asp-for="Filter.VakId" class="form-label"></label>
         <select asp-for="Filter.VakId" asp-items="@((SelectList)ViewData["Vakken"]!)" class="form-select">
-            <option value="">Alle vakken</option>
+            <option value="">@T["Alle vakken"]</option>
         </select>
     </div>
     <div class="col-md-3">
         <label asp-for="Filter.Status" class="form-label"></label>
         <select asp-for="Filter.Status" asp-items="Html.GetEnumSelectList<OpdrachtStatus>()" class="form-select">
-            <option value="">Alle statussen</option>
+            <option value="">@T["Alle statussen"]</option>
         </select>
     </div>
     <div class="col-md-3">
         <label asp-for="Filter.Aflopend" class="form-label"></label>
         <select asp-for="Filter.Aflopend" class="form-select">
-            <option value="false">Vroegste eerst</option>
-            <option value="true">Laatste eerst</option>
+            <option value="false">@T["Vroegste eerst"]</option>
+            <option value="true">@T["Laatste eerst"]</option>
         </select>
     </div>
     <div class="col-md-3">
-        <button type="submit" class="btn btn-outline-primary">Filteren</button>
+        <button type="submit" class="btn btn-outline-primary">@T["Filteren"]</button>
     </div>
 </form>
 
@@ -54,16 +54,16 @@
                 <td>@opdracht.VakNaam</td>
                 <td>@Html.DisplayFor(_ => opdracht.Deadline)</td>
                 <td>@Html.DisplayFor(_ => opdracht.Status)</td>
-                <td>@opdracht.Prioriteit</td>
+                <td>@Html.DisplayFor(_ => opdracht.Prioriteit)</td>
                 <td>@Html.DisplayFor(_ => opdracht.Urgentie)</td>
                 <td>
                     <form asp-action="Afronden" asp-route-id="@opdracht.Id" method="post">
-                        <a asp-action="Details" asp-route-id="@opdracht.Id">Details</a> |
-                        <a asp-action="Edit" asp-route-id="@opdracht.Id">Bewerken</a> |
-                        <a asp-action="Delete" asp-route-id="@opdracht.Id">Verwijderen</a>
+                        <a asp-action="Details" asp-route-id="@opdracht.Id">@T["Details"]</a> |
+                        <a asp-action="Edit" asp-route-id="@opdracht.Id">@T["Bewerken"]</a> |
+                        <a asp-action="Delete" asp-route-id="@opdracht.Id">@T["Verwijderen"]</a>
                         @if (opdracht.Status != OpdrachtStatus.Afgerond)
                         {
-                            <button type="submit" class="btn btn-sm btn-outline-success">Afronden</button>
+                            <button type="submit" class="btn btn-sm btn-outline-success">@T["Afronden"]</button>
                         }
                     </form>
                 </td>

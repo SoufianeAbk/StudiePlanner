@@ -7,5 +7,6 @@ namespace StudiePlanner.ViewModels;
 public class StatusViewModel
 {
     [Required(ErrorMessage = Foutmelding.Verplicht)]
+    [Display(Name = "Status")]
     public OpdrachtStatus? Status { get; set; }
 }

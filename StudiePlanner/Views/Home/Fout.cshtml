@@ -2,13 +2,13 @@
 @{
     var (titel, uitleg) = Model switch
     {
-        403 => ("Geen toegang", "Je hebt geen rechten om deze pagina te bekijken."),
-        404 => ("Pagina niet gevonden", "Deze pagina of dit onderdeel bestaat niet (meer)."),
-        _ => ("Er ging iets mis", "Je aanvraag kon niet verwerkt worden. Probeer het opnieuw.")
+        403 => (T["Geen toegang"], T["Je hebt geen rechten om deze pagina te bekijken."]),
+        404 => (T["Pagina niet gevonden"], T["Deze pagina of dit onderdeel bestaat niet (meer)."]),
+        _ => (T["Er ging iets mis"], T["Je aanvraag kon niet verwerkt worden. Probeer het opnieuw."])
     };
-    ViewData["Title"] = titel;
+    ViewData["Title"] = titel.Value;
 }
 
 <h1 class="text-danger">@titel</h1>
 <p>@uitleg</p>
-<a asp-action="Index">Terug naar de startpagina</a>
+<a asp-action="Index">@T["Terug naar de startpagina"]</a>

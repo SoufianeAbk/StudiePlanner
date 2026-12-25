@@ -3,16 +3,30 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Onverwachte fout - StudiePlanner</title>
+    <title>Onverwachte fout / Unexpected error / Erreur inattendue - StudiePlanner</title>
     <link rel="icon" type="image/svg+xml" href="/leeg.svg" />
     <style>
         body { font-family: system-ui, sans-serif; margin: 4rem auto; max-width: 40rem; padding: 0 1rem; }
-        h1 { color: #dc3545; }
+        h1 { color: #dc3545; font-size: 1.5rem; }
+        section { margin-bottom: 2rem; }
     </style>
 </head>
 <body>
-    <h1>Er is een onverwachte fout opgetreden</h1>
-    <p>De fout is geregistreerd. Probeer het later opnieuw.</p>
-    <p><a href="/">Terug naar de startpagina</a></p>
+    <!-- Deze pagina is statisch en werkt ook als de rest van de website niet meer werkt, dus alle talen staan er tegelijk op -->
+    <section lang="nl">
+        <h1>Er is een onverwachte fout opgetreden</h1>
+        <p>De fout is geregistreerd. Probeer het later opnieuw.</p>
+        <p><a href="/">Terug naar de startpagina</a></p>
+    </section>
+    <section lang="en">
+        <h1>An unexpected error occurred</h1>
+        <p>The error has been logged. Please try again later.</p>
+        <p><a href="/">Back to the home page</a></p>
+    </section>
+    <section lang="fr">
+        <h1>Une erreur inattendue s'est produite</h1>
+        <p>L'erreur a été enregistrée. Veuillez réessayer plus tard.</p>
+        <p><a href="/">Retour à la page d'accueil</a></p>
+    </section>
 </body>
 </html>

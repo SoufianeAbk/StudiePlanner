@@ -1,16 +1,16 @@
 @model Opdracht
 @{
-    ViewData["Title"] = "Opdracht verwijderen";
+    ViewData["Title"] = T["Opdracht verwijderen"].Value;
 }
 
-<h1>Opdracht verwijderen</h1>
+<h1>@T["Opdracht verwijderen"]</h1>
 <p class="text-danger">
-    Ben je zeker? Ook de @Model.Studiesessies.Count studiesessies van deze opdracht worden verwijderd.
+    @T["Ben je zeker? Ook de {0} studiesessies van deze opdracht worden verwijderd.", Model.Studiesessies.Count]
 </p>
 
 <partial name="_OpdrachtGegevens" />
 
 <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
-    <button type="submit" class="btn btn-danger">Verwijderen</button>
-    <a asp-action="Index">Terug naar het overzicht</a>
+    <button type="submit" class="btn btn-danger">@T["Verwijderen"]</button>
+    <a asp-action="Index">@T["Terug naar het overzicht"]</a>
 </form>

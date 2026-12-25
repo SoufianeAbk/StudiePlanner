@@ -1,24 +1,24 @@
 @{
-    ViewData["Title"] = "Welkom";
+    ViewData["Title"] = T["Welkom"].Value;
 }
 
 <div class="text-center">
     <h1 class="display-4">StudiePlanner</h1>
     <p class="lead">
-        Plan je vakken, opdrachten en studietijd op één plek en zie meteen welke deadlines dringend of te laat zijn.
+        @T["Plan je vakken, opdrachten en studietijd op één plek en zie meteen welke deadlines dringend of te laat zijn."]
     </p>
 
     @if (User.IsInRole(Rollen.Student))
     {
-        <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index">Naar mijn dashboard</a>
+        <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index">@T["Naar mijn dashboard"]</a>
     }
     else if (User.IsInRole(Rollen.Begeleider) || User.IsInRole(Rollen.Admin))
     {
-        <a class="btn btn-primary" asp-controller="Studenten" asp-action="Index">Naar de studenten</a>
+        <a class="btn btn-primary" asp-controller="Studenten" asp-action="Index">@T["Naar de studenten"]</a>
     }
     else if (User.Identity?.IsAuthenticated != true)
     {
-        <a class="btn btn-primary" asp-controller="Account" asp-action="Register">Registreren</a>
-        <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Login">Inloggen</a>
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Register">@T["Registreren"]</a>
+        <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Login">@T["Inloggen"]</a>
     }
 </div>

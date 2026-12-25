@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using StudiePlanner.Identity;
 using StudiePlanner.Models;
+using StudiePlanner.Resources;
 using StudiePlanner.Services;
 
 namespace StudiePlanner.Controllers.Api;
@@ -9,7 +11,7 @@ namespace StudiePlanner.Controllers.Api;
 [Route("api/studiesessies")]
 [Tags("Studiesessies")]
 [Authorize(Roles = Rollen.Student)]
-public class StudiesessiesApiController(IStudiesessieService studiesessieService) : ApiControllerBase
+public class StudiesessiesApiController(IStudiesessieService studiesessieService, IStringLocalizer<SharedResource> T) : ApiControllerBase
 {
     /// <summary>Geeft de eigen studiesessies, eventueel gefilterd op opdracht.</summary>
     [HttpGet]
@@ -34,7 +36,7 @@ public class StudiesessiesApiController(IStudiesessieService studiesessieService
     {
         if (!await studiesessieService.CreateAsync(sessie, User.GetId()))
         {
-            ModelState.AddModelError(nameof(Studiesessie.OpdrachtId), "Kies een van je eigen opdrachten.");
+            ModelState.AddModelError(nameof(Studiesessie.OpdrachtId), T["Kies een van je eigen opdrachten."]);
             return ValidationProblem(ModelState);
         }
 

@@ -9,8 +9,8 @@
                 <input asp-for="Email" class="form-control" autocomplete="username" />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Versturen</button>
-            <a asp-action="Login">Terug naar inloggen</a>
+            <button type="submit" class="btn btn-primary">@T["Versturen"]</button>
+            <a asp-action="Login">@T["Terug naar inloggen"]</a>
         </form>
     </div>
 </div>

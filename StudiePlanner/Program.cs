@@ -3,8 +3,10 @@ using System.Text;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using Serilog.Events;
@@ -12,6 +14,7 @@ using StudiePlanner.Data;
 using StudiePlanner.Identity;
 using StudiePlanner.Middleware;
 using StudiePlanner.Models;
+using StudiePlanner.Resources;
 using StudiePlanner.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,7 +36,7 @@ builder.Services.AddScoped<DbSeeder>();
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options => options.SignIn.RequireConfirmedEmail = true)
     .AddEntityFrameworkStores<ApplicationDbContext>()
-    .AddErrorDescriber<NederlandseIdentityErrorDescriber>()
+    .AddErrorDescriber<VertaaldeIdentityErrorDescriber>()
     .AddDefaultTokenProviders();
 builder.Services.ConfigureApplicationCookie(options => options.AccessDeniedPath = "/Home/Fout/403");
 
@@ -61,20 +64,29 @@ builder.Services.AddAuthentication().AddJwtBearer(options =>
     };
 });
 
+// Meertaligheid: Nederlands is de standaardtaal, de vertalingen staan in Resources/SharedResource.en.resx en .fr.resx
+builder.Services.AddLocalization();
+
 // MVC en API. Enums staan als tekst in de JSON en in de OpenAPI-documentatie
 var enumAlsTekst = new JsonStringEnumConverter(allowIntegerValues: false);
 builder.Services
-    .AddControllersWithViews(options =>
-    {
-        options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
-        options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => "Dit veld is verplicht.");
-        options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(veld => $"{veld} moet een getal zijn.");
-        options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((waarde, veld) => $"'{waarde}' is geen geldige waarde voor {veld}.");
-    })
+    .AddControllersWithViews(options => options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()))
+    // De meldingen en labels van de data-annotaties komen uit dezelfde vertalingen
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)))
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(enumAlsTekst));
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(enumAlsTekst));
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
+
+// De standaardmeldingen van het model binden volgen de gekozen taal
+builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<SharedResource>>((options, T) =>
+{
+    var meldingen = options.ModelBindingMessageProvider;
+    meldingen.SetValueMustNotBeNullAccessor(_ => T["Dit veld is verplicht."]);
+    meldingen.SetValueMustBeANumberAccessor(veld => T["{0} moet een getal zijn.", veld]);
+    meldingen.SetAttemptedValueIsInvalidAccessor((waarde, veld) => T["'{0}' is geen geldige waarde voor {1}.", waarde, veld]);
+});
 
 // Eigen services
 builder.Services.Configure<EmailInstellingen>(builder.Configuration.GetSection("Email"));
@@ -95,7 +107,16 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 
 app.UseHttpsRedirection();
-app.UseRequestLocalization("nl-BE");
+
+// Nederlands is de standaardtaal. De gekozen taal staat in een cookie (zie HomeController.SetLanguage),
+// en voor de API kan ze ook in de URL: ?culture=en-GB&ui-culture=en-GB
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(Talen.Standaard),
+    SupportedCultures = Talen.Cultures,
+    SupportedUICultures = Talen.Cultures,
+    RequestCultureProviders = [new QueryStringRequestCultureProvider(), new CookieRequestCultureProvider()]
+});
 
 // Foutcodes zoals 404: ProblemDetails voor de API, een foutpagina voor de website
 app.UseWhen(context => context.Request.Path.StartsWithSegments("/api"), api => api.UseStatusCodePages());

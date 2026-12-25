@@ -6,12 +6,16 @@ namespace StudiePlanner.ViewModels;
 public class StudentViewModel
 {
     public string Id { get; set; } = string.Empty;
+    [Display(Name = "Naam")]
     public string Naam { get; set; } = string.Empty;
 
     [Display(Name = "E-mailadres")]
     public string Email { get; set; } = string.Empty;
 
+    [Display(Name = "Opleiding")]
     public string Opleiding { get; set; } = string.Empty;
+
+    [Display(Name = "Studiejaar")]
     public int Studiejaar { get; set; }
 
     [Display(Name = "Openstaande opdrachten")]

@@ -10,6 +10,7 @@ public class Evenement : ZachtVerwijderbaar
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
     [StringLength(150, ErrorMessage = Foutmelding.MaxLengte)]
+    [Display(Name = "Titel")]
     public string Titel { get; set; } = string.Empty;
 
     [DataType(DataType.Date)]

@@ -7,13 +7,13 @@
 
 <partial name="_OpdrachtGegevens" />
 
-<h2 class="h4">Studiesessies</h2>
+<h2 class="h4">@T["Studiesessies"]</h2>
 <table class="table">
     <thead>
         <tr>
-            <th>Datum</th>
-            <th>Duur in minuten</th>
-            <th>Notitie</th>
+            <th>@T["Datum"]</th>
+            <th>@T["Duur in minuten"]</th>
+            <th>@T["Notitie"]</th>
         </tr>
     </thead>
     <tbody>
@@ -29,7 +29,7 @@
 </table>
 
 <p>
-    <a class="btn btn-primary" asp-controller="Studiesessies" asp-action="Create" asp-route-opdrachtId="@Model.Id">Studiesessie toevoegen</a>
-    <a asp-action="Edit" asp-route-id="@Model.Id">Bewerken</a> |
-    <a asp-action="Index">Terug naar het overzicht</a>
+    <a class="btn btn-primary" asp-controller="Studiesessies" asp-action="Create" asp-route-opdrachtId="@Model.Id">@T["Studiesessie toevoegen"]</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id">@T["Bewerken"]</a> |
+    <a asp-action="Index">@T["Terug naar het overzicht"]</a>
 </p>

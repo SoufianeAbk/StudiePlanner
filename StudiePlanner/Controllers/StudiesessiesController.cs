@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using StudiePlanner.Identity;
 using StudiePlanner.Models;
+using StudiePlanner.Resources;
 using StudiePlanner.Services;
 using StudiePlanner.ViewModels;
 
@@ -10,7 +12,7 @@ namespace StudiePlanner.Controllers;
 
 /// <summary>Webpagina's waarop een student de eigen studietijd logt.</summary>
 [Authorize(Roles = Rollen.Student)]
-public class StudiesessiesController(IStudiesessieService studiesessieService, IOpdrachtService opdrachtService) : Controller
+public class StudiesessiesController(IStudiesessieService studiesessieService, IOpdrachtService opdrachtService, IStringLocalizer<SharedResource> T) : Controller
 {
     public async Task<IActionResult> Index() => View(await studiesessieService.GetAllAsync(User.GetId()));
 
@@ -29,11 +31,11 @@ public class StudiesessiesController(IStudiesessieService studiesessieService, I
 
         if (!await studiesessieService.CreateAsync(sessie, User.GetId()))
         {
-            ModelState.AddModelError(nameof(Studiesessie.OpdrachtId), "Kies een van je eigen opdrachten.");
+            ModelState.AddModelError(nameof(Studiesessie.OpdrachtId), T["Kies een van je eigen opdrachten."]);
             return await ToonFormulierAsync(sessie);
         }
 
-        TempData["Melding"] = "De studiesessie is toegevoegd.";
+        TempData["Melding"] = T["De studiesessie is toegevoegd."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -49,7 +51,7 @@ public class StudiesessiesController(IStudiesessieService studiesessieService, I
         if (!ModelState.IsValid) return await ToonFormulierAsync(sessie);
         if (!await studiesessieService.UpdateAsync(id, sessie, User.GetId())) return NotFound();
 
-        TempData["Melding"] = "De studiesessie is gewijzigd.";
+        TempData["Melding"] = T["De studiesessie is gewijzigd."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -64,7 +66,7 @@ public class StudiesessiesController(IStudiesessieService studiesessieService, I
     {
         if (!await studiesessieService.DeleteAsync(id, User.GetId())) return NotFound();
 
-        TempData["Melding"] = "De studiesessie is verwijderd.";
+        TempData["Melding"] = T["De studiesessie is verwijderd."].Value;
         return RedirectToAction(nameof(Index));
     }
 

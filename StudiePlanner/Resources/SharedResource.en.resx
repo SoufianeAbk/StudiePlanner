@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Menu openen of sluiten" xml:space="preserve">
+    <value>Open or close the menu</value>
+  </data>
+  <data name="Taal kiezen" xml:space="preserve">
+    <value>Choose language</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Vakken" xml:space="preserve">
+    <value>Courses</value>
+  </data>
+  <data name="Opdrachten" xml:space="preserve">
+    <value>Assignments</value>
+  </data>
+  <data name="Studiesessies" xml:space="preserve">
+    <value>Study sessions</value>
+  </data>
+  <data name="Studenten" xml:space="preserve">
+    <value>Students</value>
+  </data>
+  <data name="Gebruikers" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Mijn profiel" xml:space="preserve">
+    <value>My profile</value>
+  </data>
+  <data name="Uitloggen" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="Registreren" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Inloggen" xml:space="preserve">
+    <value>Log in</value>
+  </data>
+  <data name="Welkom" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="Plan je vakken, opdrachten en studietijd op één plek en zie meteen welke deadlines dringend of te laat zijn." xml:space="preserve">
+    <value>Plan your courses, assignments and study time in one place and see right away which deadlines are urgent or overdue.</value>
+  </data>
+  <data name="Naar mijn dashboard" xml:space="preserve">
+    <value>Go to my dashboard</value>
+  </data>
+  <data name="Naar de studenten" xml:space="preserve">
+    <value>Go to the students</value>
+  </data>
+  <data name="Geen toegang" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Je hebt geen rechten om deze pagina te bekijken." xml:space="preserve">
+    <value>You do not have permission to view this page.</value>
+  </data>
+  <data name="Pagina niet gevonden" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="Deze pagina of dit onderdeel bestaat niet (meer)." xml:space="preserve">
+    <value>This page or item does not exist (any more).</value>
+  </data>
+  <data name="Er ging iets mis" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Je aanvraag kon niet verwerkt worden. Probeer het opnieuw." xml:space="preserve">
+    <value>Your request could not be processed. Please try again.</value>
+  </data>
+  <data name="Terug naar de startpagina" xml:space="preserve">
+    <value>Back to the home page</value>
+  </data>
+  <data name="Wachtwoord vergeten?" xml:space="preserve">
+    <value>Forgot your password?</value>
+  </data>
+  <data name="Bevestigingsmail opnieuw versturen" xml:space="preserve">
+    <value>Resend confirmation email</value>
+  </data>
+  <data name="Nog geen account? Registreer je hier" xml:space="preserve">
+    <value>No account yet? Register here</value>
+  </data>
+  <data name="Minstens 6 tekens, met een hoofdletter, een kleine letter, een cijfer en een leesteken." xml:space="preserve">
+    <value>At least 6 characters, with an uppercase letter, a lowercase letter, a digit and a special character.</value>
+  </data>
+  <data name="Wachtwoord wijzigen" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Opslaan" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Terug naar mijn profiel" xml:space="preserve">
+    <value>Back to my profile</value>
+  </data>
+  <data name="Wachtwoord vergeten" xml:space="preserve">
+    <value>Forgot password</value>
+  </data>
+  <data name="Vul je e-mailadres in. Je ontvangt dan een link om een nieuw wachtwoord te kiezen." xml:space="preserve">
+    <value>Enter your email address. You will then receive a link to choose a new password.</value>
+  </data>
+  <data name="Ingelogd als {0}" xml:space="preserve">
+    <value>Logged in as {0}</value>
+  </data>
+  <data name="Vul je e-mailadres in. Je ontvangt dan een nieuwe link om het te bevestigen." xml:space="preserve">
+    <value>Enter your email address. You will then receive a new link to confirm it.</value>
+  </data>
+  <data name="Nieuw wachtwoord kiezen" xml:space="preserve">
+    <value>Choose a new password</value>
+  </data>
+  <data name="Versturen" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Terug naar inloggen" xml:space="preserve">
+    <value>Back to log in</value>
+  </data>
+  <data name="Studietijd van de voorbije week:" xml:space="preserve">
+    <value>Study time over the past week:</value>
+  </data>
+  <data name="{0} uur en {1} minuten" xml:space="preserve">
+    <value>{0} hours and {1} minutes</value>
+  </data>
+  <data name="Te late opdrachten" xml:space="preserve">
+    <value>Overdue assignments</value>
+  </data>
+  <data name="Komende deadlines" xml:space="preserve">
+    <value>Upcoming deadlines</value>
+  </data>
+  <data name="Evenementen" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="Geen evenementen." xml:space="preserve">
+    <value>No events.</value>
+  </data>
+  <data name="Datum" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Evenement" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="Over" xml:space="preserve">
+    <value>In</value>
+  </data>
+  <data name="Verlopen" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="Vandaag" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="1 dag" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="{0} dagen" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Dit evenement verwijderen?" xml:space="preserve">
+    <value>Delete this event?</value>
+  </data>
+  <data name="Voortgang per vak" xml:space="preserve">
+    <value>Progress per course</value>
+  </data>
+  <data name="Afgerond" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Voortgang" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="{0} van {1}" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Geen opdrachten." xml:space="preserve">
+    <value>No assignments.</value>
+  </data>
+  <data name="Vak toevoegen" xml:space="preserve">
+    <value>Add course</value>
+  </data>
+  <data name="Vak bewerken" xml:space="preserve">
+    <value>Edit course</value>
+  </data>
+  <data name="Vak verwijderen" xml:space="preserve">
+    <value>Delete course</value>
+  </data>
+  <data name="Ben je zeker? Ook de {0} opdrachten van dit vak en hun studiesessies worden verwijderd." xml:space="preserve">
+    <value>Are you sure? The {0} assignments of this course and their study sessions will also be deleted.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Bewerken" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Verwijderen" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Terug naar het overzicht" xml:space="preserve">
+    <value>Back to the overview</value>
+  </data>
+  <data name="Opdracht toevoegen" xml:space="preserve">
+    <value>Add assignment</value>
+  </data>
+  <data name="Opdracht bewerken" xml:space="preserve">
+    <value>Edit assignment</value>
+  </data>
+  <data name="Opdracht verwijderen" xml:space="preserve">
+    <value>Delete assignment</value>
+  </data>
+  <data name="Ben je zeker? Ook de {0} studiesessies van deze opdracht worden verwijderd." xml:space="preserve">
+    <value>Are you sure? The {0} study sessions of this assignment will also be deleted.</value>
+  </data>
+  <data name="Alle vakken" xml:space="preserve">
+    <value>All courses</value>
+  </data>
+  <data name="Alle statussen" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="Vroegste eerst" xml:space="preserve">
+    <value>Earliest first</value>
+  </data>
+  <data name="Laatste eerst" xml:space="preserve">
+    <value>Latest first</value>
+  </data>
+  <data name="Filteren" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Afronden" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Kies een vak" xml:space="preserve">
+    <value>Choose a course</value>
+  </data>
+  <data name="Kies een opdracht" xml:space="preserve">
+    <value>Choose an assignment</value>
+  </data>
+  <data name="Studiesessie toevoegen" xml:space="preserve">
+    <value>Add study session</value>
+  </data>
+  <data name="Studiesessie bewerken" xml:space="preserve">
+    <value>Edit study session</value>
+  </data>
+  <data name="Studiesessie verwijderen" xml:space="preserve">
+    <value>Delete study session</value>
+  </data>
+  <data name="Ben je zeker?" xml:space="preserve">
+    <value>Are you sure?</value>
+  </data>
+  <data name="Zoeken op naam" xml:space="preserve">
+    <value>Search by name</value>
+  </data>
+  <data name="Zoeken" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="studiejaar {0}" xml:space="preserve">
+    <value>study year {0}</value>
+  </data>
+  <data name="Studietijd: {0} uur en {1} minuten" xml:space="preserve">
+    <value>Study time: {0} hours and {1} minutes</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Ja" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Nee" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Geblokkeerd" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Actief" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Nog nooit" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Rollen wijzigen" xml:space="preserve">
+    <value>Change roles</value>
+  </data>
+  <data name="Deblokkeren" xml:space="preserve">
+    <value>Unblock</value>
+  </data>
+  <data name="Blokkeren" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Student</value>
+  </data>
+  <data name="Begeleider" xml:space="preserve">
+    <value>Supervisor</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Naam" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Studiepunten" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="Semester" xml:space="preserve">
+    <value>Semester</value>
+  </data>
+  <data name="Titel" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Beschrijving" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Deadline" xml:space="preserve">
+    <value>Deadline</value>
+  </data>
+  <data name="Prioriteit" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="Urgentie" xml:space="preserve">
+    <value>Urgency</value>
+  </data>
+  <data name="Geschatte uren" xml:space="preserve">
+    <value>Estimated hours</value>
+  </data>
+  <data name="Vak" xml:space="preserve">
+    <value>Course</value>
+  </data>
+  <data name="Opdracht" xml:space="preserve">
+    <value>Assignment</value>
+  </data>
+  <data name="Duur in minuten" xml:space="preserve">
+    <value>Duration in minutes</value>
+  </data>
+  <data name="Notitie" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Voornaam" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Achternaam" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Opleiding" xml:space="preserve">
+    <value>Programme</value>
+  </data>
+  <data name="Studiejaar" xml:space="preserve">
+    <value>Study year</value>
+  </data>
+  <data name="E-mailadres" xml:space="preserve">
+    <value>Email address</value>
+  </data>
+  <data name="Wachtwoord" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Wachtwoord bevestigen" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Ingelogd blijven" xml:space="preserve">
+    <value>Stay logged in</value>
+  </data>
+  <data name="Huidig wachtwoord" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Nieuw wachtwoord" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Nieuw wachtwoord bevestigen" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="Rollen" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="E-mail bevestigd" xml:space="preserve">
+    <value>Email confirmed</value>
+  </data>
+  <data name="Geregistreerd op" xml:space="preserve">
+    <value>Registered on</value>
+  </data>
+  <data name="Laatste login" xml:space="preserve">
+    <value>Last login</value>
+  </data>
+  <data name="Openstaande opdrachten" xml:space="preserve">
+    <value>Open assignments</value>
+  </data>
+  <data name="Sortering op deadline" xml:space="preserve">
+    <value>Sort by deadline</value>
+  </data>
+  <data name="Nog te starten" xml:space="preserve">
+    <value>Not started</value>
+  </data>
+  <data name="Bezig" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="Laag" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Normaal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Hoog" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Op schema" xml:space="preserve">
+    <value>On schedule</value>
+  </data>
+  <data name="Dringend" xml:space="preserve">
+    <value>Urgent</value>
+  </data>
+  <data name="Te laat" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="De e-mail kon niet verstuurd worden. Probeer het later opnieuw." xml:space="preserve">
+    <value>The email could not be sent. Please try again later.</value>
+  </data>
+  <data name="Je account is aangemaakt, maar de bevestigingsmail kon niet verstuurd worden. Vraag hieronder een nieuwe aan." xml:space="preserve">
+    <value>Your account has been created, but the confirmation email could not be sent. Request a new one below.</value>
+  </data>
+  <data name="Je account is aangemaakt. Bevestig je e-mailadres via de link in de e-mail." xml:space="preserve">
+    <value>Your account has been created. Confirm your email address using the link in the email.</value>
+  </data>
+  <data name="Je e-mailadres is bevestigd. Je kan nu inloggen." xml:space="preserve">
+    <value>Your email address has been confirmed. You can now log in.</value>
+  </data>
+  <data name="De bevestigingslink is ongeldig of verlopen. Vraag hieronder een nieuwe aan." xml:space="preserve">
+    <value>The confirmation link is invalid or has expired. Request a new one below.</value>
+  </data>
+  <data name="Als dit adres nog niet bevestigd is, ontvang je een nieuwe bevestigingsmail." xml:space="preserve">
+    <value>If this address has not been confirmed yet, you will receive a new confirmation email.</value>
+  </data>
+  <data name="Als dit adres bij ons bekend is, ontvang je een e-mail om een nieuw wachtwoord te kiezen." xml:space="preserve">
+    <value>If we know this address, you will receive an email to choose a new password.</value>
+  </data>
+  <data name="Je wachtwoord is gewijzigd. Je kan nu inloggen." xml:space="preserve">
+    <value>Your password has been changed. You can now log in.</value>
+  </data>
+  <data name="Je profiel is bewaard." xml:space="preserve">
+    <value>Your profile has been saved.</value>
+  </data>
+  <data name="Je wachtwoord is gewijzigd." xml:space="preserve">
+    <value>Your password has been changed.</value>
+  </data>
+  <data name="Het vak is toegevoegd." xml:space="preserve">
+    <value>The course has been added.</value>
+  </data>
+  <data name="Het vak is gewijzigd." xml:space="preserve">
+    <value>The course has been updated.</value>
+  </data>
+  <data name="Het vak is verwijderd." xml:space="preserve">
+    <value>The course has been deleted.</value>
+  </data>
+  <data name="De opdracht is toegevoegd." xml:space="preserve">
+    <value>The assignment has been added.</value>
+  </data>
+  <data name="De opdracht is gewijzigd." xml:space="preserve">
+    <value>The assignment has been updated.</value>
+  </data>
+  <data name="De opdracht is afgerond." xml:space="preserve">
+    <value>The assignment has been completed.</value>
+  </data>
+  <data name="De opdracht is verwijderd." xml:space="preserve">
+    <value>The assignment has been deleted.</value>
+  </data>
+  <data name="De studiesessie is toegevoegd." xml:space="preserve">
+    <value>The study session has been added.</value>
+  </data>
+  <data name="De studiesessie is gewijzigd." xml:space="preserve">
+    <value>The study session has been updated.</value>
+  </data>
+  <data name="De studiesessie is verwijderd." xml:space="preserve">
+    <value>The study session has been deleted.</value>
+  </data>
+  <data name="Kies een van je eigen opdrachten." xml:space="preserve">
+    <value>Choose one of your own assignments.</value>
+  </data>
+  <data name="Kies een van je eigen vakken." xml:space="preserve">
+    <value>Choose one of your own courses.</value>
+  </data>
+  <data name="Het evenement is verwijderd." xml:space="preserve">
+    <value>The event has been deleted.</value>
+  </data>
+  <data name="De rollen zijn gewijzigd." xml:space="preserve">
+    <value>The roles have been changed.</value>
+  </data>
+  <data name="De gebruiker is geblokkeerd." xml:space="preserve">
+    <value>The user has been blocked.</value>
+  </data>
+  <data name="De gebruiker is gedeblokkeerd." xml:space="preserve">
+    <value>The user has been unblocked.</value>
+  </data>
+  <data name="Je kan je eigen account niet aanpassen." xml:space="preserve">
+    <value>You cannot change your own account.</value>
+  </data>
+  <data name="Dit account is geblokkeerd. Probeer het later opnieuw of contacteer een beheerder." xml:space="preserve">
+    <value>This account is blocked. Try again later or contact an administrator.</value>
+  </data>
+  <data name="Bevestig eerst je e-mailadres via de link in de bevestigingsmail." xml:space="preserve">
+    <value>First confirm your email address using the link in the confirmation email.</value>
+  </data>
+  <data name="Het e-mailadres of wachtwoord is onjuist." xml:space="preserve">
+    <value>The email address or password is incorrect.</value>
+  </data>
+  <data name="Bevestig je e-mailadres" xml:space="preserve">
+    <value>Confirm your email address</value>
+  </data>
+  <data name="Klik op de link om je e-mailadres te bevestigen" xml:space="preserve">
+    <value>Click the link to confirm your email address</value>
+  </data>
+  <data name="Kies een nieuw wachtwoord" xml:space="preserve">
+    <value>Choose a new password</value>
+  </data>
+  <data name="Klik op de link om een nieuw wachtwoord te kiezen" xml:space="preserve">
+    <value>Click the link to choose a new password</value>
+  </data>
+  <data name="Dag {0}," xml:space="preserve">
+    <value>Hello {0},</value>
+  </data>
+  <data name="Er is een onverwachte fout opgetreden. Probeer het later opnieuw." xml:space="preserve">
+    <value>An unexpected error occurred. Please try again later.</value>
+  </data>
+  <data name="Het e-mailadres '{0}' is al in gebruik." xml:space="preserve">
+    <value>The email address '{0}' is already in use.</value>
+  </data>
+  <data name="Het e-mailadres '{0}' bevat ongeldige tekens." xml:space="preserve">
+    <value>The email address '{0}' contains invalid characters.</value>
+  </data>
+  <data name="De link is ongeldig of verlopen." xml:space="preserve">
+    <value>The link is invalid or has expired.</value>
+  </data>
+  <data name="Het huidige wachtwoord is onjuist." xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="Het wachtwoord moet minstens {0} tekens bevatten." xml:space="preserve">
+    <value>The password must contain at least {0} characters.</value>
+  </data>
+  <data name="Het wachtwoord moet minstens één cijfer bevatten." xml:space="preserve">
+    <value>The password must contain at least one digit.</value>
+  </data>
+  <data name="Het wachtwoord moet minstens één kleine letter bevatten." xml:space="preserve">
+    <value>The password must contain at least one lowercase letter.</value>
+  </data>
+  <data name="Het wachtwoord moet minstens één hoofdletter bevatten." xml:space="preserve">
+    <value>The password must contain at least one uppercase letter.</value>
+  </data>
+  <data name="Het wachtwoord moet minstens één leesteken bevatten." xml:space="preserve">
+    <value>The password must contain at least one special character.</value>
+  </data>
+  <data name="{0} is verplicht." xml:space="preserve">
+    <value>{0} is required.</value>
+  </data>
+  <data name="{0} mag hoogstens {1} tekens bevatten." xml:space="preserve">
+    <value>{0} must be at most {1} characters long.</value>
+  </data>
+  <data name="{0} moet tussen {1} en {2} liggen." xml:space="preserve">
+    <value>{0} must be between {1} and {2}.</value>
+  </data>
+  <data name="Vul een geldig e-mailadres in." xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="De wachtwoorden komen niet overeen." xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
+  <data name="Dit veld is verplicht." xml:space="preserve">
+    <value>This field is required.</value>
+  </data>
+  <data name="{0} moet een getal zijn." xml:space="preserve">
+    <value>{0} must be a number.</value>
+  </data>
+  <data name="'{0}' is geen geldige waarde voor {1}." xml:space="preserve">
+    <value>'{0}' is not a valid value for {1}.</value>
+  </data>
+</root>

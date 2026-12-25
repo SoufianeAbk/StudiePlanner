@@ -1,3 +1,6 @@
+using Microsoft.Extensions.Localization;
+using StudiePlanner.Resources;
+
 namespace StudiePlanner.Middleware;
 
 /// <summary>Vangt elke onverwachte fout op, logt ze en toont de gebruiker een duidelijke melding.</summary>
@@ -6,7 +9,7 @@ public class FoutAfhandelingMiddleware(
     IWebHostEnvironment omgeving,
     ILogger<FoutAfhandelingMiddleware> logger)
 {
-    public async Task InvokeAsync(HttpContext context)
+    public async Task InvokeAsync(HttpContext context, IStringLocalizer<SharedResource> T)
     {
         try
         {
@@ -21,7 +24,7 @@ public class FoutAfhandelingMiddleware(
 
             if (context.Request.Path.StartsWithSegments("/api"))
             {
-                await Results.Problem("Er is een onverwachte fout opgetreden. Probeer het later opnieuw.").ExecuteAsync(context);
+                await Results.Problem(T["Er is een onverwachte fout opgetreden. Probeer het later opnieuw."].Value).ExecuteAsync(context);
             }
             else
             {

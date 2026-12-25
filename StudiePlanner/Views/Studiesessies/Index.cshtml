@@ -1,12 +1,12 @@
 @model IEnumerable<Studiesessie>
 @{
-    ViewData["Title"] = "Studiesessies";
+    ViewData["Title"] = T["Studiesessies"].Value;
 }
 
-<h1>Studiesessies</h1>
+<h1>@T["Studiesessies"]</h1>
 
 <p>
-    <a class="btn btn-primary" asp-action="Create">Studiesessie toevoegen</a>
+    <a class="btn btn-primary" asp-action="Create">@T["Studiesessie toevoegen"]</a>
 </p>
 
 <table class="table">
@@ -28,8 +28,8 @@
                 <td>@sessie.DuurInMinuten</td>
                 <td>@sessie.Notitie</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@sessie.Id">Bewerken</a> |
-                    <a asp-action="Delete" asp-route-id="@sessie.Id">Verwijderen</a>
+                    <a asp-action="Edit" asp-route-id="@sessie.Id">@T["Bewerken"]</a> |
+                    <a asp-action="Delete" asp-route-id="@sessie.Id">@T["Verwijderen"]</a>
                 </td>
             </tr>
         }

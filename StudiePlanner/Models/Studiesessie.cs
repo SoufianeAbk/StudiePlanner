@@ -15,6 +15,7 @@ public class Studiesessie : ZachtVerwijderbaar
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
     [DataType(DataType.Date)]
+    [Display(Name = "Datum")]
     [JsonRequired]
     public DateOnly Datum { get; set; }
 
@@ -24,6 +25,7 @@ public class Studiesessie : ZachtVerwijderbaar
     public int DuurInMinuten { get; set; }
 
     [StringLength(500, ErrorMessage = Foutmelding.MaxLengte)]
+    [Display(Name = "Notitie")]
     public string? Notitie { get; set; }
 
     // Zo hoeft de mobiele app de opdracht niet apart op te vragen

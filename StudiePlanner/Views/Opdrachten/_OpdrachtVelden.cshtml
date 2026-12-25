@@ -4,7 +4,7 @@
 <div class="mb-3">
     <label asp-for="VakId" class="form-label"></label>
     <select asp-for="VakId" asp-items="@((SelectList)ViewData["Vakken"]!)" class="form-select">
-        <option value="">Kies een vak</option>
+        <option value="">@T["Kies een vak"]</option>
     </select>
     <span asp-validation-for="VakId" class="text-danger"></span>
 </div>
@@ -38,5 +38,5 @@
     <input asp-for="GeschatteUren" class="form-control" />
     <span asp-validation-for="GeschatteUren" class="text-danger"></span>
 </div>
-<button type="submit" class="btn btn-primary">Opslaan</button>
-<a asp-action="Index">Terug naar het overzicht</a>
+<button type="submit" class="btn btn-primary">@T["Opslaan"]</button>
+<a asp-action="Index">@T["Terug naar het overzicht"]</a>

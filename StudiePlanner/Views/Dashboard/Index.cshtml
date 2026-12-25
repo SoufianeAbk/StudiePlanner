@@ -1,33 +1,33 @@
 @model DashboardViewModel
 @{
-    ViewData["Title"] = "Dashboard";
+    ViewData["Title"] = T["Dashboard"].Value;
 }
 
-<h1>Dashboard</h1>
+<h1>@T["Dashboard"]</h1>
 <p>
-    Studietijd van de voorbije week:
-    <strong>@(Model.StudietijdInMinuten / 60) uur en @(Model.StudietijdInMinuten % 60) minuten</strong>
+    @T["Studietijd van de voorbije week:"]
+    <strong>@T["{0} uur en {1} minuten", Model.StudietijdInMinuten / 60, Model.StudietijdInMinuten % 60]</strong>
 </p>
 
-<h2 class="h4">Te late opdrachten</h2>
+<h2 class="h4">@T["Te late opdrachten"]</h2>
 <partial name="_OpdrachtenTabel" model="Model.TeLaat" />
 
-<h2 class="h4">Komende deadlines</h2>
+<h2 class="h4">@T["Komende deadlines"]</h2>
 <partial name="_OpdrachtenTabel" model="Model.KomendeDeadlines" />
 
-<h2 class="h4">Evenementen</h2>
+<h2 class="h4">@T["Evenementen"]</h2>
 @if (!Model.Evenementen.Any())
 {
-    <p class="text-muted">Geen evenementen.</p>
+    <p class="text-muted">@T["Geen evenementen."]</p>
 }
 else
 {
     <table class="table">
         <thead>
             <tr>
-                <th>Datum</th>
-                <th>Evenement</th>
-                <th>Over</th>
+                <th>@T["Datum"]</th>
+                <th>@T["Evenement"]</th>
+                <th>@T["Over"]</th>
                 <th></th>
             </tr>
         </thead>
@@ -40,15 +40,15 @@ else
                     <td>
                         @if (evenement.Verlopen)
                         {
-                            <span class="badge bg-secondary">Verlopen</span>
+                            <span class="badge bg-secondary">@T["Verlopen"]</span>
                         }
                         else
                         {
                             @(evenement.DagenResterend switch
                             {
-                                0 => "Vandaag",
-                                1 => "1 dag",
-                                var dagen => $"{dagen} dagen"
+                                0 => T["Vandaag"],
+                                1 => T["1 dag"],
+                                var dagen => T["{0} dagen", dagen]
                             })
                         }
                     </td>
@@ -56,8 +56,8 @@ else
                         @if (evenement.Verlopen)
                         {
                             <form asp-action="VerwijderEvenement" asp-route-id="@evenement.Id" method="post"
-                                  onsubmit="return confirm('Dit evenement verwijderen?')">
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Verwijderen</button>
+                                  onsubmit="return confirm('@T["Dit evenement verwijderen?"]')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@T["Verwijderen"]</button>
                             </form>
                         }
                     </td>
@@ -67,13 +67,13 @@ else
     </table>
 }
 
-<h2 class="h4">Voortgang per vak</h2>
+<h2 class="h4">@T["Voortgang per vak"]</h2>
 <table class="table">
     <thead>
         <tr>
-            <th>Vak</th>
-            <th>Afgerond</th>
-            <th>Voortgang</th>
+            <th>@T["Vak"]</th>
+            <th>@T["Afgerond"]</th>
+            <th>@T["Voortgang"]</th>
         </tr>
     </thead>
     <tbody>
@@ -81,7 +81,7 @@ else
         {
             <tr>
                 <td>@vak.VakNaam</td>
-                <td>@vak.Afgerond van @vak.Totaal</td>
+                <td>@T["{0} van {1}", vak.Afgerond, vak.Totaal]</td>
                 <td>@vak.Percentage%</td>
             </tr>
         }

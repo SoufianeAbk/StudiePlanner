@@ -7,6 +7,8 @@ public enum OpdrachtStatus
 {
     [Display(Name = "Nog te starten")]
     NogTeStarten,
+    [Display(Name = "Bezig")]
     Bezig,
+    [Display(Name = "Afgerond")]
     Afgerond
 }

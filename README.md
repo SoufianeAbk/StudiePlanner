@@ -64,6 +64,15 @@ Zonder `Email:Host` worden e-mails tijdens de ontwikkeling niet verstuurd. De be
 | Begeleider | Door een Admin | De planning van alle studenten raadplegen |
 | Admin | Door een Admin | Gebruikers beheren en de planning van alle studenten raadplegen |
 
+## Talen
+
+De website is beschikbaar in het Nederlands (standaard), het Engels en het Frans. Kies de taal rechts in het menu (NL, EN of FR). De keuze wordt in een cookie bewaard en geldt voor alle pagina's.
+
+- De vertalingen staan in `Resources/SharedResource.en.resx` en `Resources/SharedResource.fr.resx`. Nederlands is de standaardtaal: de Nederlandse tekst in de code is zelf de sleutel, dus er is geen Nederlands bestand.
+- Pagina's, labels, meldingen, validatiefouten, de foutmeldingen van Identity en de e-mails volgen de gekozen taal. Namen van vakken, opdrachten en studenten blijven zoals ze ingevoerd zijn.
+- Een taal toevoegen kan met een nieuw `SharedResource.xx.resx` en één regel in `Resources/Talen.cs`.
+- De API antwoordt standaard in het Nederlands. Voeg `?culture=en-GB` of `?culture=fr-BE` toe aan de URL om de meldingen in een andere taal te krijgen.
+
 ## REST API
 
 Vraag met `POST /api/auth/login` een token op en stuur het mee in de header `Authorization: Bearer <token>`. Fouten komen terug als ProblemDetails.
@@ -93,6 +102,7 @@ Tijdens de ontwikkeling staat de volledige OpenAPI-documentatie op https://local
 | DbContext, migraties en seeding | `Data` |
 | Eigen middleware (cookies en foutafhandeling) | `Middleware` |
 | Autorisatie per rol | `[Authorize]` in `Controllers`, menu in `Views/Shared/_Layout.cshtml` |
+| Meertaligheid (nl, en, fr) | `Resources`, `Program.cs`, taalkeuze in `Views/Shared/_Layout.cshtml` en `Controllers/HomeController.cs` |
 | Registratie, login, profiel en e-mailverificatie | `Services/AccountService.cs` |
 | E-mailservice | `Services/EmailSender.cs` |
 | Rollen toekennen en gebruikers blokkeren | `Services/GebruikerService.cs` |

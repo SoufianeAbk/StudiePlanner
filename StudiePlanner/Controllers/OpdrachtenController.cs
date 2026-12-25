@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using StudiePlanner.Identity;
 using StudiePlanner.Models;
+using StudiePlanner.Resources;
 using StudiePlanner.Services;
 using StudiePlanner.ViewModels;
 
@@ -10,7 +12,7 @@ namespace StudiePlanner.Controllers;
 
 /// <summary>Webpagina's waarop een student de eigen opdrachten beheert.</summary>
 [Authorize(Roles = Rollen.Student)]
-public class OpdrachtenController(IOpdrachtService opdrachtService, IVakService vakService) : Controller
+public class OpdrachtenController(IOpdrachtService opdrachtService, IVakService vakService, IStringLocalizer<SharedResource> T) : Controller
 {
     public async Task<IActionResult> Index(OpdrachtFilter filter)
     {
@@ -49,11 +51,11 @@ public class OpdrachtenController(IOpdrachtService opdrachtService, IVakService 
 
         if (!await opdrachtService.CreateAsync(opdracht, User.GetId()))
         {
-            ModelState.AddModelError(nameof(Opdracht.VakId), "Kies een van je eigen vakken.");
+            ModelState.AddModelError(nameof(Opdracht.VakId), T["Kies een van je eigen vakken."]);
             return await ToonFormulierAsync(opdracht);
         }
 
-        TempData["Melding"] = "De opdracht is toegevoegd.";
+        TempData["Melding"] = T["De opdracht is toegevoegd."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -69,7 +71,7 @@ public class OpdrachtenController(IOpdrachtService opdrachtService, IVakService 
         if (!ModelState.IsValid) return await ToonFormulierAsync(opdracht);
         if (!await opdrachtService.UpdateAsync(id, opdracht, User.GetId())) return NotFound();
 
-        TempData["Melding"] = "De opdracht is gewijzigd.";
+        TempData["Melding"] = T["De opdracht is gewijzigd."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -78,7 +80,7 @@ public class OpdrachtenController(IOpdrachtService opdrachtService, IVakService 
     {
         if (!await opdrachtService.UpdateStatusAsync(id, OpdrachtStatus.Afgerond, User.GetId())) return NotFound();
 
-        TempData["Melding"] = "De opdracht is afgerond.";
+        TempData["Melding"] = T["De opdracht is afgerond."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -89,7 +91,7 @@ public class OpdrachtenController(IOpdrachtService opdrachtService, IVakService 
     {
         if (!await opdrachtService.DeleteAsync(id, User.GetId())) return NotFound();
 
-        TempData["Melding"] = "De opdracht is verwijderd.";
+        TempData["Melding"] = T["De opdracht is verwijderd."].Value;
         return RedirectToAction(nameof(Index));
     }
 

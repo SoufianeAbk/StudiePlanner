@@ -7,8 +7,10 @@ public enum Urgentie
 {
     [Display(Name = "Op schema")]
     OpSchema,
+    [Display(Name = "Dringend")]
     Dringend,
     [Display(Name = "Te laat")]
     TeLaat,
+    [Display(Name = "Afgerond")]
     Afgerond
 }

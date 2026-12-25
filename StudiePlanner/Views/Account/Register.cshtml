@@ -1,9 +1,9 @@
 @model RegisterViewModel
 @{
-    ViewData["Title"] = "Registreren";
+    ViewData["Title"] = T["Registreren"].Value;
 }
 
-<h1>Registreren</h1>
+<h1>@T["Registreren"]</h1>
 
 <div class="row">
     <div class="col-md-4">
@@ -18,7 +18,7 @@
             <div class="mb-3">
                 <label asp-for="Wachtwoord" class="form-label"></label>
                 <input asp-for="Wachtwoord" class="form-control" autocomplete="new-password" aria-describedby="wachtwoordregels" />
-                <div id="wachtwoordregels" class="form-text">Minstens 6 tekens, met een hoofdletter, een kleine letter, een cijfer en een leesteken.</div>
+                <div id="wachtwoordregels" class="form-text">@T["Minstens 6 tekens, met een hoofdletter, een kleine letter, een cijfer en een leesteken."]</div>
                 <span asp-validation-for="Wachtwoord" class="text-danger"></span>
             </div>
             <div class="mb-3">
@@ -26,7 +26,7 @@
                 <input asp-for="WachtwoordBevestiging" class="form-control" autocomplete="new-password" />
                 <span asp-validation-for="WachtwoordBevestiging" class="text-danger"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Registreren</button>
+            <button type="submit" class="btn btn-primary">@T["Registreren"]</button>
         </form>
     </div>
 </div>

@@ -14,6 +14,7 @@ public class RegisterViewModel : ProfielViewModel
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
     [DataType(DataType.Password)]
+    [Display(Name = "Wachtwoord")]
     public string Wachtwoord { get; set; } = string.Empty;
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]

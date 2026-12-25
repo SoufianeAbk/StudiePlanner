@@ -1,8 +1,10 @@
 using System.Net;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 using StudiePlanner.Data;
 using StudiePlanner.Identity;
 using StudiePlanner.Models;
+using StudiePlanner.Resources;
 using StudiePlanner.ViewModels;
 
 namespace StudiePlanner.Services;
@@ -14,6 +16,7 @@ public class AccountService(
     IEmailSender emailSender,
     LinkGenerator linkGenerator,
     IHttpContextAccessor httpContextAccessor,
+    IStringLocalizer<SharedResource> T,
     ILogger<AccountService> logger) : IAccountService
 {
     public async Task<IdentityResult> RegisterAsync(RegisterViewModel model)
@@ -51,7 +54,7 @@ public class AccountService(
 
         var token = await userManager.GenerateEmailConfirmationTokenAsync(gebruiker);
         return await SendLinkAsync(gebruiker, "ConfirmEmail", token,
-            "Bevestig je e-mailadres", "Klik op de link om je e-mailadres te bevestigen");
+            T["Bevestig je e-mailadres"], T["Klik op de link om je e-mailadres te bevestigen"]);
     }
 
     public async Task<IdentityResult> ConfirmEmailAsync(string gebruikerId, string token)
@@ -75,11 +78,11 @@ public class AccountService(
 
             var fout = resultaat switch
             {
-                { IsLockedOut: true } => "Dit account is geblokkeerd. Probeer het later opnieuw of contacteer een beheerder.",
-                { IsNotAllowed: true } => "Bevestig eerst je e-mailadres via de link in de bevestigingsmail.",
-                _ => "Het e-mailadres of wachtwoord is onjuist."
+                { IsLockedOut: true } => T["Dit account is geblokkeerd. Probeer het later opnieuw of contacteer een beheerder."],
+                { IsNotAllowed: true } => T["Bevestig eerst je e-mailadres via de link in de bevestigingsmail."],
+                _ => T["Het e-mailadres of wachtwoord is onjuist."]
             };
-            return (null, fout);
+            return (null, fout.Value);
         }
 
         gebruiker!.LaatsteLogin = DateTime.Now;
@@ -108,7 +111,7 @@ public class AccountService(
 
         var token = await userManager.GeneratePasswordResetTokenAsync(gebruiker);
         return await SendLinkAsync(gebruiker, "ResetPassword", token,
-            "Kies een nieuw wachtwoord", "Klik op de link om een nieuw wachtwoord te kiezen");
+            T["Kies een nieuw wachtwoord"], T["Klik op de link om een nieuw wachtwoord te kiezen"]);
     }
 
     public async Task<IdentityResult> ResetPasswordAsync(ResetPasswordViewModel model)
@@ -167,8 +170,9 @@ public class AccountService(
         var link = linkGenerator.GetUriByAction(
             httpContextAccessor.HttpContext!, actie, "Account", new { gebruikerId = gebruiker.Id, token });
 
+        var begroeting = T["Dag {0},", WebUtility.HtmlEncode(gebruiker.Voornaam)];
         var inhoud = $"""
-            <p>Dag {WebUtility.HtmlEncode(gebruiker.Voornaam)},</p>
+            <p>{begroeting}</p>
             <p>{uitleg}: <a href="{WebUtility.HtmlEncode(link)}">{onderwerp}</a></p>
             """;
 

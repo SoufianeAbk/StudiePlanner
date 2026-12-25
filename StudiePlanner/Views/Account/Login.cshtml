@@ -1,9 +1,9 @@
 @model LoginViewModel
 @{
-    ViewData["Title"] = "Inloggen";
+    ViewData["Title"] = T["Inloggen"].Value;
 }
 
-<h1>Inloggen</h1>
+<h1>@T["Inloggen"]</h1>
 
 <div class="row">
     <div class="col-md-4">
@@ -23,12 +23,12 @@
                 <input asp-for="IngelogdBlijven" class="form-check-input" />
                 <label asp-for="IngelogdBlijven" class="form-check-label"></label>
             </div>
-            <button type="submit" class="btn btn-primary">Inloggen</button>
+            <button type="submit" class="btn btn-primary">@T["Inloggen"]</button>
         </form>
         <p class="mt-3">
-            <a asp-action="ForgotPassword">Wachtwoord vergeten?</a><br />
-            <a asp-action="ResendConfirmation">Bevestigingsmail opnieuw versturen</a><br />
-            <a asp-action="Register">Nog geen account? Registreer je hier</a>
+            <a asp-action="ForgotPassword">@T["Wachtwoord vergeten?"]</a><br />
+            <a asp-action="ResendConfirmation">@T["Bevestigingsmail opnieuw versturen"]</a><br />
+            <a asp-action="Register">@T["Nog geen account? Registreer je hier"]</a>
         </p>
     </div>
 </div>

@@ -9,6 +9,7 @@ public class OpdrachtFilter
     [Display(Name = "Vak")]
     public int? VakId { get; set; }
 
+    [Display(Name = "Status")]
     public OpdrachtStatus? Status { get; set; }
 
     [Display(Name = "Sortering op deadline")]

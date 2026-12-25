@@ -1,17 +1,17 @@
 @model IEnumerable<StudentViewModel>
 @{
-    ViewData["Title"] = "Studenten";
+    ViewData["Title"] = T["Studenten"].Value;
 }
 
-<h1>Studenten</h1>
+<h1>@T["Studenten"]</h1>
 
 <form asp-action="Index" method="get" class="row g-3 align-items-end mb-3">
     <div class="col-md-4">
-        <label for="zoekterm" class="form-label">Zoeken op naam</label>
+        <label for="zoekterm" class="form-label">@T["Zoeken op naam"]</label>
         <input id="zoekterm" name="zoekterm" type="search" value="@ViewData["Zoekterm"]" class="form-control" />
     </div>
     <div class="col-md-3">
-        <button type="submit" class="btn btn-outline-primary">Zoeken</button>
+        <button type="submit" class="btn btn-outline-primary">@T["Zoeken"]</button>
     </div>
 </form>
 
@@ -35,7 +35,7 @@
                 <td>@student.Studiejaar</td>
                 <td>@student.AantalOpenstaand</td>
                 <td>@student.AantalTeLaat</td>
-                <td><a asp-action="Details" asp-route-id="@student.Id">Details</a></td>
+                <td><a asp-action="Details" asp-route-id="@student.Id">@T["Details"]</a></td>
             </tr>
         }
     </tbody>

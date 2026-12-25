@@ -18,21 +18,26 @@ public class Opdracht : ZachtVerwijderbaar
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
     [StringLength(100, ErrorMessage = Foutmelding.MaxLengte)]
+    [Display(Name = "Titel")]
     public string Titel { get; set; } = string.Empty;
 
     [StringLength(1000, ErrorMessage = Foutmelding.MaxLengte)]
     [DataType(DataType.MultilineText)]
+    [Display(Name = "Beschrijving")]
     public string? Beschrijving { get; set; }
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
     [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm}")]
+    [Display(Name = "Deadline")]
     [JsonRequired]
     public DateTime Deadline { get; set; }
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
+    [Display(Name = "Status")]
     public OpdrachtStatus Status { get; set; }
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
+    [Display(Name = "Prioriteit")]
     public Prioriteit Prioriteit { get; set; }
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
@@ -41,6 +46,7 @@ public class Opdracht : ZachtVerwijderbaar
     public int GeschatteUren { get; set; }
 
     // Berekend en dus niet bewaard in de databank
+    [Display(Name = "Urgentie")]
     public Urgentie Urgentie =>
         Status == OpdrachtStatus.Afgerond ? Urgentie.Afgerond
         : Deadline < DateTime.Now ? Urgentie.TeLaat

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,7 +15,7 @@
             <div class="container-fluid">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">StudiePlanner</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                        aria-controls="menu" aria-expanded="false" aria-label="Menu openen of sluiten">
+                        aria-controls="menu" aria-expanded="false" aria-label="@T["Menu openen of sluiten"]">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div id="menu" class="navbar-collapse collapse">
@@ -23,35 +23,48 @@
                     <ul class="navbar-nav flex-grow-1">
                         @if (User.IsInRole(Rollen.Student))
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="Vakken" asp-action="Index">Vakken</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="Opdrachten" asp-action="Index">Opdrachten</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="Studiesessies" asp-action="Index">Studiesessies</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">@T["Dashboard"]</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Vakken" asp-action="Index">@T["Vakken"]</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Opdrachten" asp-action="Index">@T["Opdrachten"]</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Studiesessies" asp-action="Index">@T["Studiesessies"]</a></li>
                         }
                         @if (User.IsInRole(Rollen.Begeleider) || User.IsInRole(Rollen.Admin))
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Studenten" asp-action="Index">Studenten</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Studenten" asp-action="Index">@T["Studenten"]</a></li>
                         }
                         @if (User.IsInRole(Rollen.Admin))
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Gebruikers" asp-action="Index">Gebruikers</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Gebruikers" asp-action="Index">@T["Gebruikers"]</a></li>
                         }
                     </ul>
                     <ul class="navbar-nav">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Profiel">Mijn profiel</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Profiel">@T["Mijn profiel"]</a></li>
                             <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post">
-                                    <button type="submit" class="nav-link btn btn-link">Uitloggen</button>
+                                    <button type="submit" class="nav-link btn btn-link">@T["Uitloggen"]</button>
                                 </form>
                             </li>
                         }
                         else
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Registreren</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Inloggen</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">@T["Registreren"]</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">@T["Inloggen"]</a></li>
                         }
+                        <li class="nav-item">
+                            @* Taalkeuze: de taal wordt in een cookie bewaard, daarna keert de bezoeker terug naar deze pagina *@
+                            @{ var huidigeTaal = CultureInfo.CurrentUICulture.Name; }
+                            <form asp-controller="Home" asp-action="SetLanguage" method="post" class="d-flex" role="group" aria-label="@T["Taal kiezen"]">
+                                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                @foreach (var taal in Talen.Alle)
+                                {
+                                    <button type="submit" name="culture" value="@taal.Cultuur" lang="@taal.Cultuur[..2]" title="@taal.Naam"
+                                            class="nav-link btn btn-link @(taal.Cultuur == huidigeTaal ? "fw-bold" : "")"
+                                            aria-current="@(taal.Cultuur == huidigeTaal ? "true" : null)">@taal.Afkorting</button>
+                                }
+                            </form>
+                        </li>
                     </ul>
                 </div>
             </div>

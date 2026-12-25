@@ -1,9 +1,9 @@
 @model IEnumerable<GebruikerViewModel>
 @{
-    ViewData["Title"] = "Gebruikers";
+    ViewData["Title"] = T["Gebruikers"].Value;
 }
 
-<h1>Gebruikers</h1>
+<h1>@T["Gebruikers"]</h1>
 
 <table class="table">
     <thead>
@@ -12,7 +12,7 @@
             <th>@Html.DisplayNameFor(model => model.Email)</th>
             <th>@Html.DisplayNameFor(model => model.Rollen)</th>
             <th>@Html.DisplayNameFor(model => model.EmailBevestigd)</th>
-            <th>Status</th>
+            <th>@T["Status"]</th>
             <th>@Html.DisplayNameFor(model => model.RegistratieDatum)</th>
             <th>@Html.DisplayNameFor(model => model.LaatsteLogin)</th>
             <th></th>
@@ -24,20 +24,30 @@
             <tr>
                 <td>@gebruiker.Naam</td>
                 <td>@gebruiker.Email</td>
-                <td>@string.Join(", ", gebruiker.Rollen)</td>
-                <td>@(gebruiker.EmailBevestigd ? "Ja" : "Nee")</td>
-                <td>@(gebruiker.Geblokkeerd ? "Geblokkeerd" : "Actief")</td>
+                @* De rolnamen in de databank zijn Nederlands, de weergave volgt de gekozen taal *@
+                <td>@string.Join(", ", gebruiker.Rollen.Select(rol => T[rol].Value))</td>
+                <td>@(gebruiker.EmailBevestigd ? T["Ja"] : T["Nee"])</td>
+                <td>@(gebruiker.Geblokkeerd ? T["Geblokkeerd"] : T["Actief"])</td>
                 <td>@Html.DisplayFor(_ => gebruiker.RegistratieDatum)</td>
-                <td>@Html.DisplayFor(_ => gebruiker.LaatsteLogin)</td>
+                <td>
+                    @if (gebruiker.LaatsteLogin is null)
+                    {
+                        @T["Nog nooit"]
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(_ => gebruiker.LaatsteLogin)
+                    }
+                </td>
                 <td>
                     @* Een Admin kan zichzelf niet blokkeren of de eigen rollen afnemen *@
                     @if (gebruiker.Id != User.GetId())
                     {
                         <form asp-action="Blokkeren" asp-route-id="@gebruiker.Id" method="post">
-                            <a asp-action="Edit" asp-route-id="@gebruiker.Id">Rollen wijzigen</a>
+                            <a asp-action="Edit" asp-route-id="@gebruiker.Id">@T["Rollen wijzigen"]</a>
                             <input type="hidden" name="geblokkeerd" value="@(gebruiker.Geblokkeerd ? "false" : "true")" />
                             <button type="submit" class="btn btn-sm btn-outline-danger">
-                                @(gebruiker.Geblokkeerd ? "Deblokkeren" : "Blokkeren")
+                                @(gebruiker.Geblokkeerd ? T["Deblokkeren"] : T["Blokkeren"])
                             </button>
                         </form>
                     }

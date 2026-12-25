@@ -1,15 +1,17 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using StudiePlanner.Identity;
+using StudiePlanner.Resources;
 using StudiePlanner.Services;
 using StudiePlanner.ViewModels;
 
 namespace StudiePlanner.Controllers;
 
 /// <summary>Registreren, inloggen, wachtwoord herstellen en het eigen profiel.</summary>
-public class AccountController(IAccountService accountService) : Controller
+public class AccountController(IAccountService accountService, IStringLocalizer<SharedResource> T) : Controller
 {
-    private const string MailMislukt = "De e-mail kon niet verstuurd worden. Probeer het later opnieuw.";
+    private string MailMislukt => T["De e-mail kon niet verstuurd worden. Probeer het later opnieuw."];
 
     public IActionResult Register() => View();
 
@@ -27,11 +29,11 @@ public class AccountController(IAccountService accountService) : Controller
 
         if (!await accountService.SendConfirmationEmailAsync(model.Email))
         {
-            TempData["Fout"] = "Je account is aangemaakt, maar de bevestigingsmail kon niet verstuurd worden. Vraag hieronder een nieuwe aan.";
+            TempData["Fout"] = T["Je account is aangemaakt, maar de bevestigingsmail kon niet verstuurd worden. Vraag hieronder een nieuwe aan."].Value;
             return RedirectToAction(nameof(ResendConfirmation));
         }
 
-        TempData["Melding"] = "Je account is aangemaakt. Bevestig je e-mailadres via de link in de e-mail.";
+        TempData["Melding"] = T["Je account is aangemaakt. Bevestig je e-mailadres via de link in de e-mail."].Value;
         return RedirectToAction(nameof(Login));
     }
 
@@ -39,11 +41,11 @@ public class AccountController(IAccountService accountService) : Controller
     {
         if (ModelState.IsValid && (await accountService.ConfirmEmailAsync(gebruikerId, token)).Succeeded)
         {
-            TempData["Melding"] = "Je e-mailadres is bevestigd. Je kan nu inloggen.";
+            TempData["Melding"] = T["Je e-mailadres is bevestigd. Je kan nu inloggen."].Value;
             return RedirectToAction(nameof(Login));
         }
 
-        TempData["Fout"] = "De bevestigingslink is ongeldig of verlopen. Vraag hieronder een nieuwe aan.";
+        TempData["Fout"] = T["De bevestigingslink is ongeldig of verlopen. Vraag hieronder een nieuwe aan."].Value;
         return RedirectToAction(nameof(ResendConfirmation));
     }
 
@@ -60,7 +62,7 @@ public class AccountController(IAccountService accountService) : Controller
             return View(model);
         }
 
-        TempData["Melding"] = "Als dit adres nog niet bevestigd is, ontvang je een nieuwe bevestigingsmail.";
+        TempData["Melding"] = T["Als dit adres nog niet bevestigd is, ontvang je een nieuwe bevestigingsmail."].Value;
         return RedirectToAction(nameof(Login));
     }
 
@@ -108,7 +110,7 @@ public class AccountController(IAccountService accountService) : Controller
             return View(model);
         }
 
-        TempData["Melding"] = "Als dit adres bij ons bekend is, ontvang je een e-mail om een nieuw wachtwoord te kiezen.";
+        TempData["Melding"] = T["Als dit adres bij ons bekend is, ontvang je een e-mail om een nieuw wachtwoord te kiezen."].Value;
         return RedirectToAction(nameof(Login));
     }
 
@@ -129,7 +131,7 @@ public class AccountController(IAccountService accountService) : Controller
             return View(model);
         }
 
-        TempData["Melding"] = "Je wachtwoord is gewijzigd. Je kan nu inloggen.";
+        TempData["Melding"] = T["Je wachtwoord is gewijzigd. Je kan nu inloggen."].Value;
         return RedirectToAction(nameof(Login));
     }
 
@@ -149,7 +151,7 @@ public class AccountController(IAccountService accountService) : Controller
             return View(model);
         }
 
-        TempData["Melding"] = "Je profiel is bewaard.";
+        TempData["Melding"] = T["Je profiel is bewaard."].Value;
         return RedirectToAction(nameof(Profiel));
     }
 
@@ -169,7 +171,7 @@ public class AccountController(IAccountService accountService) : Controller
             return View(model);
         }
 
-        TempData["Melding"] = "Je wachtwoord is gewijzigd.";
+        TempData["Melding"] = T["Je wachtwoord is gewijzigd."].Value;
         return RedirectToAction(nameof(Profiel));
     }
 }

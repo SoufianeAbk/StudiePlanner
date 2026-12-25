@@ -13,6 +13,7 @@ public class LoginViewModel
 
     [Required(ErrorMessage = Foutmelding.Verplicht)]
     [DataType(DataType.Password)]
+    [Display(Name = "Wachtwoord")]
     public string Wachtwoord { get; set; } = string.Empty;
 
     [Display(Name = "Ingelogd blijven")]

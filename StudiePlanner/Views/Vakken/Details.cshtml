@@ -7,11 +7,11 @@
 
 <partial name="_VakGegevens" />
 
-<h2 class="h4">Opdrachten</h2>
+<h2 class="h4">@T["Opdrachten"]</h2>
 <partial name="_OpdrachtenTabel" model="Model.Opdrachten" />
 
 <p>
-    <a class="btn btn-primary" asp-controller="Opdrachten" asp-action="Create" asp-route-vakId="@Model.Id">Opdracht toevoegen</a>
-    <a asp-action="Edit" asp-route-id="@Model.Id">Bewerken</a> |
-    <a asp-action="Index">Terug naar het overzicht</a>
+    <a class="btn btn-primary" asp-controller="Opdrachten" asp-action="Create" asp-route-vakId="@Model.Id">@T["Opdracht toevoegen"]</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id">@T["Bewerken"]</a> |
+    <a asp-action="Index">@T["Terug naar het overzicht"]</a>
 </p>
