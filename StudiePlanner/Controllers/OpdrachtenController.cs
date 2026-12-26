@@ -14,6 +14,8 @@ namespace StudiePlanner.Controllers;
 [Authorize(Roles = Rollen.Student)]
 public class OpdrachtenController(IOpdrachtService opdrachtService, IVakService vakService, IStringLocalizer<SharedResource> T) : Controller
 {
+    // Niet in de cache van de browser: dezelfde URL geeft bij AJAX enkel de lijst en anders de hele pagina
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Index(OpdrachtFilter filter)
     {
         var vakken = await GetVakkenlijstAsync();
@@ -23,11 +25,14 @@ public class OpdrachtenController(IOpdrachtService opdrachtService, IVakService 
             filter.VakId = null;
 
         ViewData["Vakken"] = vakken;
-        return View(new OpdrachtenViewModel
+        var model = new OpdrachtenViewModel
         {
             Filter = filter,
             Opdrachten = await opdrachtService.GetAllAsync(User.GetId(), filter)
-        });
+        };
+
+        // Bij AJAX volstaat de bijgewerkte lijst, de rest van de pagina blijft staan
+        return Request.IsAjax() ? PartialView("_OpdrachtenLijst", model) : View(model);
     }
 
     public Task<IActionResult> Details(int id) => ToonOpdrachtAsync(id);

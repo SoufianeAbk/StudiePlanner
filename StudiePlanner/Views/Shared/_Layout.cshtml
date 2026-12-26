@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/StudiePlanner.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body data-ajax-fout="@T["Er ging iets mis. Probeer het opnieuw."]">
     <header>
         <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
@@ -56,7 +56,7 @@
                             @* Taalkeuze: de taal wordt in een cookie bewaard, daarna keert de bezoeker terug naar deze pagina *@
                             @{ var huidigeTaal = CultureInfo.CurrentUICulture.Name; }
                             <form asp-controller="Home" asp-action="SetLanguage" method="post" class="d-flex" role="group" aria-label="@T["Taal kiezen"]">
-                                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" data-huidige-pagina />
                                 @foreach (var taal in Talen.Alle)
                                 {
                                     <button type="submit" name="culture" value="@taal.Cultuur" lang="@taal.Cultuur[..2]" title="@taal.Naam"
@@ -89,6 +89,7 @@
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/ajax.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

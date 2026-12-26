@@ -1,0 +1,52 @@
+@model IEnumerable<Evenement>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">@T["Geen evenementen."]</p>
+    return;
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@T["Datum"]</th>
+            <th>@T["Evenement"]</th>
+            <th>@T["Over"]</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var evenement in Model)
+        {
+            <tr class="@(evenement.Verlopen ? "text-muted" : "")">
+                <td>@evenement.Datum.ToString("dddd d MMMM yyyy")</td>
+                <td>@evenement.Titel</td>
+                <td>
+                    @if (evenement.Verlopen)
+                    {
+                        <span class="badge bg-secondary">@T["Verlopen"]</span>
+                    }
+                    else
+                    {
+                        @(evenement.DagenResterend switch
+                        {
+                            0 => T["Vandaag"],
+                            1 => T["1 dag"],
+                            var dagen => T["{0} dagen", dagen]
+                        })
+                    }
+                </td>
+                <td>
+                    @if (evenement.Verlopen)
+                    {
+                        <form asp-action="VerwijderEvenement" asp-route-id="@evenement.Id" method="post"
+                              data-ajax-actie="#evenementen" data-melding="@T["Het evenement is verwijderd."]"
+                              onsubmit="return confirm('@T["Dit evenement verwijderen?"]')">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">@T["Verwijderen"]</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

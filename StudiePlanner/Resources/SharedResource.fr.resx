@@ -180,6 +180,9 @@
   <data name="Geen opdrachten." xml:space="preserve">
     <value>Aucun devoir.</value>
   </data>
+  <data name="Geen studenten gevonden." xml:space="preserve">
+    <value>Aucun étudiant trouvé.</value>
+  </data>
   <data name="Vak toevoegen" xml:space="preserve">
     <value>Ajouter un cours</value>
   </data>
@@ -524,6 +527,9 @@
   </data>
   <data name="Er is een onverwachte fout opgetreden. Probeer het later opnieuw." xml:space="preserve">
     <value>Une erreur inattendue s'est produite. Veuillez réessayer plus tard.</value>
+  </data>
+  <data name="Er ging iets mis. Probeer het opnieuw." xml:space="preserve">
+    <value>Une erreur s'est produite. Veuillez réessayer.</value>
   </data>
   <data name="Het e-mailadres '{0}' is al in gebruik." xml:space="preserve">
     <value>L'adresse e-mail '{0}' est déjà utilisée.</value>

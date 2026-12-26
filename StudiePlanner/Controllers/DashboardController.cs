@@ -18,6 +18,9 @@ public class DashboardController(IDashboardService dashboardService, IEvenementS
     {
         if (!await evenementService.DeleteAsync(id, User.GetId())) return NotFound();
 
+        // Bij AJAX volstaat het bijgewerkte overzicht van de evenementen
+        if (Request.IsAjax()) return PartialView("_Evenementen", await evenementService.GetAllAsync(User.GetId()));
+
         TempData["Melding"] = T["Het evenement is verwijderd."].Value;
         return RedirectToAction(nameof(Index));
     }

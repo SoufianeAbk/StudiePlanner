@@ -73,6 +73,22 @@ De website is beschikbaar in het Nederlands (standaard), het Engels en het Frans
 - Een taal toevoegen kan met een nieuw `SharedResource.xx.resx` en één regel in `Resources/Talen.cs`.
 - De API antwoordt standaard in het Nederlands. Voeg `?culture=en-GB` of `?culture=fr-BE` toe aan de URL om de meldingen in een andere taal te krijgen.
 
+## AJAX
+
+Op drie pagina's wordt een deel van de pagina vernieuwd zonder de hele pagina te herladen:
+
+| Pagina | Wat gebeurt er |
+| --- | --- |
+| Opdrachten (student) | De lijst verandert zodra je het vak, de status of de sortering wijzigt. |
+| Studenten (begeleider en admin) | De lijst filtert terwijl je een naam typt. |
+| Dashboard (student) | Een verlopen evenement verwijderen, met een melding boven de lijst. |
+
+- Het script staat in `wwwroot/js/ajax.js` en gebruikt `fetch`. Een formulier met `data-ajax-filter` (GET) of `data-ajax-actie` (POST) wordt automatisch vernieuwd. `data-melding` bevat de melding bij een geslaagde actie.
+- Zo'n aanvraag stuurt de header `X-Requested-With: XMLHttpRequest` mee. De controller herkent dat met `Request.IsAjax()` en geeft dan enkel een partial view terug (`_OpdrachtenLijst`, `_StudentenTabel` of `_Evenementen`), anders de hele pagina.
+- Zonder JavaScript blijven de formulieren werken: de knop Filteren of Zoeken laadt dan de hele pagina en verwijderen volgt de redirect met een melding.
+- De autorisatie is ongewijzigd, want elke aanvraag loopt door dezelfde controller met `[Authorize]`. Is de sessie verlopen, dan laadt de pagina opnieuw en volgt de loginpagina.
+- De foutmelding en de andere teksten komen uit dezelfde vertaalbestanden als de rest van de website.
+
 ## REST API
 
 Vraag met `POST /api/auth/login` een token op en stuur het mee in de header `Authorization: Bearer <token>`. Fouten komen terug als ProblemDetails.
@@ -103,6 +119,7 @@ Tijdens de ontwikkeling staat de volledige OpenAPI-documentatie op https://local
 | Eigen middleware (cookies en foutafhandeling) | `Middleware` |
 | Autorisatie per rol | `[Authorize]` in `Controllers`, menu in `Views/Shared/_Layout.cshtml` |
 | Meertaligheid (nl, en, fr) | `Resources`, `Program.cs`, taalkeuze in `Views/Shared/_Layout.cshtml` en `Controllers/HomeController.cs` |
+| AJAX (opdrachten, studenten, evenementen) | `wwwroot/js/ajax.js`, de partials `_OpdrachtenLijst`, `_StudentenTabel` en `_Evenementen`, `Controllers/HttpRequestExtensions.cs` |
 | Registratie, login, profiel en e-mailverificatie | `Services/AccountService.cs` |
 | E-mailservice | `Services/EmailSender.cs` |
 | Rollen toekennen en gebruikers blokkeren | `Services/GebruikerService.cs` |

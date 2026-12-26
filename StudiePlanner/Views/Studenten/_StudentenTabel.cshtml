@@ -1,0 +1,33 @@
+@model IEnumerable<StudentViewModel>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">@T["Geen studenten gevonden."]</p>
+    return;
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Naam)</th>
+            <th>@Html.DisplayNameFor(model => model.Opleiding)</th>
+            <th>@Html.DisplayNameFor(model => model.Studiejaar)</th>
+            <th>@Html.DisplayNameFor(model => model.AantalOpenstaand)</th>
+            <th>@Html.DisplayNameFor(model => model.AantalTeLaat)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Naam</td>
+                <td>@student.Opleiding</td>
+                <td>@student.Studiejaar</td>
+                <td>@student.AantalOpenstaand</td>
+                <td>@student.AantalTeLaat</td>
+                <td><a asp-action="Details" asp-route-id="@student.Id">@T["Details"]</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

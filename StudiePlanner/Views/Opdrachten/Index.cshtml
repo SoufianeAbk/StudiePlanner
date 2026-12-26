@@ -9,7 +9,7 @@
     <a class="btn btn-primary" asp-action="Create">@T["Opdracht toevoegen"]</a>
 </p>
 
-<form asp-action="Index" method="get" class="row g-3 align-items-end mb-3">
+<form asp-action="Index" method="get" class="row g-3 align-items-end mb-3" data-ajax-filter="#opdrachten">
     <div class="col-md-3">
         <label asp-for="Filter.VakId" class="form-label"></label>
         <select asp-for="Filter.VakId" asp-items="@((SelectList)ViewData["Vakken"]!)" class="form-select">
@@ -34,40 +34,6 @@
     </div>
 </form>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Opdrachten[0].Titel)</th>
-            <th>@Html.DisplayNameFor(model => model.Opdrachten[0].VakId)</th>
-            <th>@Html.DisplayNameFor(model => model.Opdrachten[0].Deadline)</th>
-            <th>@Html.DisplayNameFor(model => model.Opdrachten[0].Status)</th>
-            <th>@Html.DisplayNameFor(model => model.Opdrachten[0].Prioriteit)</th>
-            <th>@Html.DisplayNameFor(model => model.Opdrachten[0].Urgentie)</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var opdracht in Model.Opdrachten)
-        {
-            <tr>
-                <td>@opdracht.Titel</td>
-                <td>@opdracht.VakNaam</td>
-                <td>@Html.DisplayFor(_ => opdracht.Deadline)</td>
-                <td>@Html.DisplayFor(_ => opdracht.Status)</td>
-                <td>@Html.DisplayFor(_ => opdracht.Prioriteit)</td>
-                <td>@Html.DisplayFor(_ => opdracht.Urgentie)</td>
-                <td>
-                    <form asp-action="Afronden" asp-route-id="@opdracht.Id" method="post">
-                        <a asp-action="Details" asp-route-id="@opdracht.Id">@T["Details"]</a> |
-                        <a asp-action="Edit" asp-route-id="@opdracht.Id">@T["Bewerken"]</a> |
-                        <a asp-action="Delete" asp-route-id="@opdracht.Id">@T["Verwijderen"]</a>
-                        @if (opdracht.Status != OpdrachtStatus.Afgerond)
-                        {
-                            <button type="submit" class="btn btn-sm btn-outline-success">@T["Afronden"]</button>
-                        }
-                    </form>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div id="opdrachten" aria-live="polite">
+    <partial name="_OpdrachtenLijst" model="Model" />
+</div>
