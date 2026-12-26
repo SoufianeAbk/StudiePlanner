@@ -21,22 +21,31 @@
 </div>
 
 <h2 class="h4">@T["Voortgang per vak"]</h2>
-<table class="table">
-    <thead>
-        <tr>
-            <th>@T["Vak"]</th>
-            <th>@T["Afgerond"]</th>
-            <th>@T["Voortgang"]</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var vak in Model.Voortgang)
-        {
-            <tr>
-                <td>@vak.VakNaam</td>
-                <td>@T["{0} van {1}", vak.Afgerond, vak.Totaal]</td>
-                <td>@vak.Percentage%</td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (!Model.Voortgang.Any())
+{
+    <p class="text-muted">@T["Geen vakken."]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@T["Vak"]</th>
+                    <th>@T["Afgerond"]</th>
+                    <th>@T["Voortgang"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var vak in Model.Voortgang)
+                {
+                    <tr>
+                        <td>@vak.VakNaam</td>
+                        <td>@T["{0} van {1}", vak.Afgerond, vak.Totaal]</td>
+                        <td>@vak.Percentage%</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

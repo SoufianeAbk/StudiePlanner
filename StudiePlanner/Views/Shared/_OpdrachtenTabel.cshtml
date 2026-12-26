@@ -6,26 +6,28 @@
     return;
 }
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Titel)</th>
-            <th>@Html.DisplayNameFor(model => model.VakId)</th>
-            <th>@Html.DisplayNameFor(model => model.Deadline)</th>
-            <th>@Html.DisplayNameFor(model => model.Status)</th>
-            <th>@Html.DisplayNameFor(model => model.Urgentie)</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var opdracht in Model)
-        {
+<div class="table-responsive">
+    <table class="table">
+        <thead>
             <tr>
-                <td>@opdracht.Titel</td>
-                <td>@opdracht.VakNaam</td>
-                <td>@Html.DisplayFor(_ => opdracht.Deadline)</td>
-                <td>@Html.DisplayFor(_ => opdracht.Status)</td>
-                <td>@Html.DisplayFor(_ => opdracht.Urgentie)</td>
+                <th>@Html.DisplayNameFor(model => model.Titel)</th>
+                <th>@Html.DisplayNameFor(model => model.VakId)</th>
+                <th>@Html.DisplayNameFor(model => model.Deadline)</th>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <th>@Html.DisplayNameFor(model => model.Urgentie)</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var opdracht in Model)
+            {
+                <tr>
+                    <td>@opdracht.Titel</td>
+                    <td>@opdracht.VakNaam</td>
+                    <td>@Html.DisplayFor(_ => opdracht.Deadline)</td>
+                    <td>@Html.DisplayFor(_ => opdracht.Status)</td>
+                    <td>@Html.DisplayFor(_ => opdracht.Urgentie)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

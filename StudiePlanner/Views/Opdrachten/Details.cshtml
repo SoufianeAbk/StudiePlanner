@@ -8,25 +8,34 @@
 <partial name="_OpdrachtGegevens" />
 
 <h2 class="h4">@T["Studiesessies"]</h2>
-<table class="table">
-    <thead>
-        <tr>
-            <th>@T["Datum"]</th>
-            <th>@T["Duur in minuten"]</th>
-            <th>@T["Notitie"]</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var sessie in Model.Studiesessies)
-        {
-            <tr>
-                <td>@sessie.Datum</td>
-                <td>@sessie.DuurInMinuten</td>
-                <td>@sessie.Notitie</td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (!Model.Studiesessies.Any())
+{
+    <p class="text-muted">@T["Geen studiesessies."]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@T["Datum"]</th>
+                    <th>@T["Duur in minuten"]</th>
+                    <th>@T["Notitie"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sessie in Model.Studiesessies)
+                {
+                    <tr>
+                        <td>@sessie.Datum</td>
+                        <td>@sessie.DuurInMinuten</td>
+                        <td>@sessie.Notitie</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
 
 <p>
     <a class="btn btn-primary" asp-controller="Studiesessies" asp-action="Create" asp-route-opdrachtId="@Model.Id">@T["Studiesessie toevoegen"]</a>

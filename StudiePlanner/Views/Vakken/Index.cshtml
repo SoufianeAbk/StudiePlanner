@@ -9,30 +9,39 @@
     <a class="btn btn-primary" asp-action="Create">@T["Vak toevoegen"]</a>
 </p>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Naam)</th>
-            <th>@Html.DisplayNameFor(model => model.Code)</th>
-            <th>@Html.DisplayNameFor(model => model.Studiepunten)</th>
-            <th>@Html.DisplayNameFor(model => model.Semester)</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var vak in Model)
-        {
-            <tr>
-                <td>@vak.Naam</td>
-                <td>@vak.Code</td>
-                <td>@vak.Studiepunten</td>
-                <td>@vak.Semester</td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@vak.Id">@T["Details"]</a> |
-                    <a asp-action="Edit" asp-route-id="@vak.Id">@T["Bewerken"]</a> |
-                    <a asp-action="Delete" asp-route-id="@vak.Id">@T["Verwijderen"]</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (!Model.Any())
+{
+    <p class="text-muted">@T["Geen vakken."]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Naam)</th>
+                    <th>@Html.DisplayNameFor(model => model.Code)</th>
+                    <th>@Html.DisplayNameFor(model => model.Studiepunten)</th>
+                    <th>@Html.DisplayNameFor(model => model.Semester)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var vak in Model)
+                {
+                    <tr>
+                        <td>@vak.Naam</td>
+                        <td>@vak.Code</td>
+                        <td>@vak.Studiepunten</td>
+                        <td>@vak.Semester</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@vak.Id">@T["Details"]</a> |
+                            <a asp-action="Edit" asp-route-id="@vak.Id">@T["Bewerken"]</a> |
+                            <a asp-action="Delete" asp-route-id="@vak.Id">@T["Verwijderen"]</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

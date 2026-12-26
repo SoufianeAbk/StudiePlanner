@@ -11,6 +11,15 @@
 </head>
 <body data-ajax-fout="@T["Er ging iets mis. Probeer het opnieuw."]">
     <header>
+        @{
+            // De pagina waar de gebruiker nu is, krijgt in het menu de stijl 'active'
+            var huidigeController = ViewContext.RouteData.Values["controller"]?.ToString();
+            var huidigeActie = ViewContext.RouteData.Values["action"]?.ToString();
+            bool Hier(string controller, string? actie = null) =>
+                huidigeController == controller && (actie is null || huidigeActie == actie);
+            string Actief(string controller, string? actie = null) => Hier(controller, actie) ? "active" : "";
+            string? Huidig(string controller, string? actie = null) => Hier(controller, actie) ? "page" : null;
+        }
         <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">StudiePlanner</a>
@@ -23,24 +32,24 @@
                     <ul class="navbar-nav flex-grow-1">
                         @if (User.IsInRole(Rollen.Student))
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">@T["Dashboard"]</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="Vakken" asp-action="Index">@T["Vakken"]</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="Opdrachten" asp-action="Index">@T["Opdrachten"]</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="Studiesessies" asp-action="Index">@T["Studiesessies"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Dashboard")" aria-current="@Huidig("Dashboard")" asp-controller="Dashboard" asp-action="Index">@T["Dashboard"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Vakken")" aria-current="@Huidig("Vakken")" asp-controller="Vakken" asp-action="Index">@T["Vakken"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Opdrachten")" aria-current="@Huidig("Opdrachten")" asp-controller="Opdrachten" asp-action="Index">@T["Opdrachten"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Studiesessies")" aria-current="@Huidig("Studiesessies")" asp-controller="Studiesessies" asp-action="Index">@T["Studiesessies"]</a></li>
                         }
                         @if (User.IsInRole(Rollen.Begeleider) || User.IsInRole(Rollen.Admin))
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Studenten" asp-action="Index">@T["Studenten"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Studenten")" aria-current="@Huidig("Studenten")" asp-controller="Studenten" asp-action="Index">@T["Studenten"]</a></li>
                         }
                         @if (User.IsInRole(Rollen.Admin))
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Gebruikers" asp-action="Index">@T["Gebruikers"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Gebruikers")" aria-current="@Huidig("Gebruikers")" asp-controller="Gebruikers" asp-action="Index">@T["Gebruikers"]</a></li>
                         }
                     </ul>
                     <ul class="navbar-nav">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Profiel">@T["Mijn profiel"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Account")" aria-current="@Huidig("Account")" asp-controller="Account" asp-action="Profiel">@T["Mijn profiel"]</a></li>
                             <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post">
                                     <button type="submit" class="nav-link btn btn-link">@T["Uitloggen"]</button>
@@ -49,8 +58,8 @@
                         }
                         else
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">@T["Registreren"]</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">@T["Inloggen"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Account", "Register")" aria-current="@Huidig("Account", "Register")" asp-controller="Account" asp-action="Register">@T["Registreren"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Actief("Account", "Login")" aria-current="@Huidig("Account", "Login")" asp-controller="Account" asp-action="Login">@T["Inloggen"]</a></li>
                         }
                         <li class="nav-item">
                             @* Taalkeuze: de taal wordt in een cookie bewaard, daarna keert de bezoeker terug naar deze pagina *@

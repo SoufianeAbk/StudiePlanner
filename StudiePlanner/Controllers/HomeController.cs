@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
+using StudiePlanner.Identity;
 using StudiePlanner.Resources;
 
 namespace StudiePlanner.Controllers;
@@ -7,7 +8,14 @@ namespace StudiePlanner.Controllers;
 /// <summary>Startpagina, taalkeuze en foutpagina's.</summary>
 public class HomeController : Controller
 {
-    public IActionResult Index() => View();
+    /// <summary>Welkomstpagina voor bezoekers. Wie ingelogd is, gaat meteen naar de eigen startpagina.</summary>
+    public IActionResult Index()
+    {
+        if (User.IsInRole(Rollen.Student)) return RedirectToAction("Index", "Dashboard");
+        if (User.IsInRole(Rollen.Begeleider) || User.IsInRole(Rollen.Admin)) return RedirectToAction("Index", "Studenten");
+
+        return View();
+    }
 
     /// <summary>Bewaart de gekozen taal in een cookie en keert terug naar de pagina waar de bezoeker was.</summary>
     [HttpPost]

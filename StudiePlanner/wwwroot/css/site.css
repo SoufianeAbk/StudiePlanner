@@ -41,3 +41,8 @@ body {
 [aria-busy="true"] {
   opacity: 0.5;
 }
+
+/* De pagina waar je nu bent is vet in het menu */
+.navbar-nav .nav-link.active {
+  font-weight: 600;
+}

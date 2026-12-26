@@ -9,29 +9,38 @@
     <a class="btn btn-primary" asp-action="Create">@T["Studiesessie toevoegen"]</a>
 </p>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Datum)</th>
-            <th>@Html.DisplayNameFor(model => model.OpdrachtId)</th>
-            <th>@Html.DisplayNameFor(model => model.DuurInMinuten)</th>
-            <th>@Html.DisplayNameFor(model => model.Notitie)</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var sessie in Model)
-        {
-            <tr>
-                <td>@sessie.Datum</td>
-                <td>@sessie.OpdrachtTitel</td>
-                <td>@sessie.DuurInMinuten</td>
-                <td>@sessie.Notitie</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@sessie.Id">@T["Bewerken"]</a> |
-                    <a asp-action="Delete" asp-route-id="@sessie.Id">@T["Verwijderen"]</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (!Model.Any())
+{
+    <p class="text-muted">@T["Geen studiesessies."]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Datum)</th>
+                    <th>@Html.DisplayNameFor(model => model.OpdrachtId)</th>
+                    <th>@Html.DisplayNameFor(model => model.DuurInMinuten)</th>
+                    <th>@Html.DisplayNameFor(model => model.Notitie)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sessie in Model)
+                {
+                    <tr>
+                        <td>@sessie.Datum</td>
+                        <td>@sessie.OpdrachtTitel</td>
+                        <td>@sessie.DuurInMinuten</td>
+                        <td>@sessie.Notitie</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@sessie.Id">@T["Bewerken"]</a> |
+                            <a asp-action="Delete" asp-route-id="@sessie.Id">@T["Verwijderen"]</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

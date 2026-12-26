@@ -54,12 +54,6 @@
   <data name="Plan je vakken, opdrachten en studietijd op één plek en zie meteen welke deadlines dringend of te laat zijn." xml:space="preserve">
     <value>Planifiez vos cours, devoirs et temps d'étude au même endroit et voyez tout de suite quelles échéances sont urgentes ou dépassées.</value>
   </data>
-  <data name="Naar mijn dashboard" xml:space="preserve">
-    <value>Aller à mon tableau de bord</value>
-  </data>
-  <data name="Naar de studenten" xml:space="preserve">
-    <value>Aller aux étudiants</value>
-  </data>
   <data name="Geen toegang" xml:space="preserve">
     <value>Accès refusé</value>
   </data>
@@ -179,6 +173,12 @@
   </data>
   <data name="Geen opdrachten." xml:space="preserve">
     <value>Aucun devoir.</value>
+  </data>
+  <data name="Geen vakken." xml:space="preserve">
+    <value>Aucun cours.</value>
+  </data>
+  <data name="Geen studiesessies." xml:space="preserve">
+    <value>Aucune session d'étude.</value>
   </data>
   <data name="Geen studenten gevonden." xml:space="preserve">
     <value>Aucun étudiant trouvé.</value>

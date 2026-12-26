@@ -11,50 +11,68 @@
 </p>
 
 <h2 class="h4">@T["Vakken"]</h2>
-<table class="table">
-    <thead>
-        <tr>
-            <th>@T["Naam"]</th>
-            <th>@T["Code"]</th>
-            <th>@T["Studiepunten"]</th>
-            <th>@T["Semester"]</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var vak in Model.Vakken)
-        {
-            <tr>
-                <td>@vak.Naam</td>
-                <td>@vak.Code</td>
-                <td>@vak.Studiepunten</td>
-                <td>@vak.Semester</td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (!Model.Vakken.Any())
+{
+    <p class="text-muted">@T["Geen vakken."]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@T["Naam"]</th>
+                    <th>@T["Code"]</th>
+                    <th>@T["Studiepunten"]</th>
+                    <th>@T["Semester"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var vak in Model.Vakken)
+                {
+                    <tr>
+                        <td>@vak.Naam</td>
+                        <td>@vak.Code</td>
+                        <td>@vak.Studiepunten</td>
+                        <td>@vak.Semester</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
 
 <h2 class="h4">@T["Opdrachten"]</h2>
 <partial name="_OpdrachtenTabel" model="Model.Opdrachten" />
 
 <h2 class="h4">@T["Studietijd: {0} uur en {1} minuten", totaleStudietijd / 60, totaleStudietijd % 60]</h2>
-<table class="table">
-    <thead>
-        <tr>
-            <th>@T["Datum"]</th>
-            <th>@T["Opdracht"]</th>
-            <th>@T["Duur in minuten"]</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var sessie in Model.Studiesessies)
-        {
-            <tr>
-                <td>@sessie.Datum</td>
-                <td>@sessie.OpdrachtTitel</td>
-                <td>@sessie.DuurInMinuten</td>
-            </tr>
-        }
-    </tbody>
-</table>
+@if (!Model.Studiesessies.Any())
+{
+    <p class="text-muted">@T["Geen studiesessies."]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@T["Datum"]</th>
+                    <th>@T["Opdracht"]</th>
+                    <th>@T["Duur in minuten"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sessie in Model.Studiesessies)
+                {
+                    <tr>
+                        <td>@sessie.Datum</td>
+                        <td>@sessie.OpdrachtTitel</td>
+                        <td>@sessie.DuurInMinuten</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
 
 <a asp-action="Index">@T["Terug naar het overzicht"]</a>
