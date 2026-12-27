@@ -1,0 +1,15 @@
+@model Evenement
+
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="Titel" class="form-label"></label>
+    <input asp-for="Titel" class="form-control" />
+    <span asp-validation-for="Titel" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Datum" class="form-label"></label>
+    <input asp-for="Datum" class="form-control" />
+    <span asp-validation-for="Datum" class="text-danger"></span>
+</div>
+<button type="submit" class="btn btn-primary">@T["Opslaan"]</button>
+<a asp-controller="Dashboard" asp-action="Index">@T["Terug naar het dashboard"]</a>

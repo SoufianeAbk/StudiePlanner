@@ -16,6 +16,9 @@
 <partial name="_OpdrachtenTabel" model="Model.KomendeDeadlines" />
 
 <h2 class="h4">@T["Evenementen"]</h2>
+<p>
+    <a class="btn btn-sm btn-primary" asp-controller="Evenementen" asp-action="Create">@T["Evenement toevoegen"]</a>
+</p>
 <div id="evenementen" aria-live="polite">
     <partial name="_Evenementen" model="Model.Evenementen" />
 </div>

@@ -19,8 +19,11 @@
                 huidigeController == controller && (actie is null || huidigeActie == actie);
             string Actief(string controller, string? actie = null) => Hier(controller, actie) ? "active" : "";
             string? Huidig(string controller, string? actie = null) => Hier(controller, actie) ? "page" : null;
+
+            // De pagina's om een evenement toe te voegen of te wijzigen horen bij het dashboard
+            var opDashboard = Hier("Dashboard") || Hier("Evenementen");
         }
-        <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">StudiePlanner</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
@@ -32,7 +35,7 @@
                     <ul class="navbar-nav flex-grow-1">
                         @if (User.IsInRole(Rollen.Student))
                         {
-                            <li class="nav-item"><a class="nav-link @Actief("Dashboard")" aria-current="@Huidig("Dashboard")" asp-controller="Dashboard" asp-action="Index">@T["Dashboard"]</a></li>
+                            <li class="nav-item"><a class="nav-link @(opDashboard ? "active" : "")" aria-current="@(opDashboard ? "page" : null)" asp-controller="Dashboard" asp-action="Index">@T["Dashboard"]</a></li>
                             <li class="nav-item"><a class="nav-link @Actief("Vakken")" aria-current="@Huidig("Vakken")" asp-controller="Vakken" asp-action="Index">@T["Vakken"]</a></li>
                             <li class="nav-item"><a class="nav-link @Actief("Opdrachten")" aria-current="@Huidig("Opdrachten")" asp-controller="Opdrachten" asp-action="Index">@T["Opdrachten"]</a></li>
                             <li class="nav-item"><a class="nav-link @Actief("Studiesessies")" aria-current="@Huidig("Studiesessies")" asp-controller="Studiesessies" asp-action="Index">@T["Studiesessies"]</a></li>
@@ -64,7 +67,7 @@
                         <li class="nav-item">
                             @* Taalkeuze: de taal wordt in een cookie bewaard, daarna keert de bezoeker terug naar deze pagina *@
                             @{ var huidigeTaal = CultureInfo.CurrentUICulture.Name; }
-                            <form asp-controller="Home" asp-action="SetLanguage" method="post" class="d-flex" role="group" aria-label="@T["Taal kiezen"]">
+                            <form asp-controller="Home" asp-action="SetLanguage" method="post" class="d-flex gap-3 gap-lg-0" role="group" aria-label="@T["Taal kiezen"]">
                                 <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" data-huidige-pagina />
                                 @foreach (var taal in Talen.Alle)
                                 {

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace StudiePlanner.Models;
 
@@ -13,7 +14,10 @@ public class Evenement : ZachtVerwijderbaar
     [Display(Name = "Titel")]
     public string Titel { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = Foutmelding.Verplicht)]
     [DataType(DataType.Date)]
+    [Display(Name = "Datum")]
+    [JsonRequired]
     public DateOnly Datum { get; set; }
 
     // Berekend en dus niet bewaard in de databank
@@ -21,10 +25,10 @@ public class Evenement : ZachtVerwijderbaar
 
     public bool Verlopen => DagenResterend < 0;
 
-    // De eigenaar is nooit zichtbaar in de API (JsonIgnore)
-    [JsonIgnore]
+    // De eigenaar wordt nooit via een formulier (BindNever) of de API (JsonIgnore) ingevuld
+    [BindNever, JsonIgnore]
     public string GebruikerId { get; set; } = string.Empty;
 
-    [JsonIgnore]
+    [BindNever, JsonIgnore]
     public ApplicationUser? Gebruiker { get; set; }
 }

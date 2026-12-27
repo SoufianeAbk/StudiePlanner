@@ -19,6 +19,36 @@ public class EvenementService(ApplicationDbContext context, ILogger<EvenementSer
             .ToListAsync();
     }
 
+    public async Task<Evenement?> GetByIdAsync(int id, string gebruikerId) =>
+        await context.Evenementen
+            .AsNoTracking()
+            .FirstOrDefaultAsync(e => e.Id == id && e.GebruikerId == gebruikerId);
+
+    public async Task CreateAsync(Evenement evenement, string gebruikerId)
+    {
+        // De databank bepaalt de id, de ingelogde gebruiker wordt eigenaar
+        evenement.Id = 0;
+        evenement.GebruikerId = gebruikerId;
+
+        context.Evenementen.Add(evenement);
+        await context.SaveChangesAsync();
+        logger.LogInformation("Evenement {EvenementId} toegevoegd door gebruiker {GebruikerId}", evenement.Id, gebruikerId);
+    }
+
+    public async Task<bool> UpdateAsync(int id, Evenement evenement, string gebruikerId)
+    {
+        var bestaand = await context.Evenementen
+            .FirstOrDefaultAsync(e => e.Id == id && e.GebruikerId == gebruikerId);
+        if (bestaand is null) return false;
+
+        bestaand.Titel = evenement.Titel;
+        bestaand.Datum = evenement.Datum;
+
+        await context.SaveChangesAsync();
+        logger.LogInformation("Evenement {EvenementId} gewijzigd door gebruiker {GebruikerId}", id, gebruikerId);
+        return true;
+    }
+
     public async Task<bool> DeleteAsync(int id, string gebruikerId)
     {
         var evenement = await context.Evenementen

@@ -142,7 +142,7 @@ De API zit in dezelfde applicatie als de website (`Controllers/Api`) en gebruikt
 | `/api/opdrachten/{id}/status` | PATCH | Student |
 | `/api/studiesessies` en `/api/studiesessies/{id}` | GET, POST, PUT, DELETE | Student |
 | `/api/dashboard` | GET | Student |
-| `/api/evenementen` en `/api/evenementen/{id}` | GET, DELETE | Student |
+| `/api/evenementen` en `/api/evenementen/{id}` | GET, POST, PUT, DELETE | Student |
 | `/api/studenten` en `/api/studenten/{id}` | GET | Begeleider, Admin |
 
 Filteren kan met queryparameters: `GET /api/opdrachten?vakId=3&status=Bezig&aflopend=true`, `GET /api/studiesessies?opdrachtId=12` en `GET /api/studenten?zoekterm=lina`. De status is `NogTeStarten`, `Bezig` of `Afgerond`.
@@ -210,7 +210,8 @@ public record Opdracht(int Id, string Titel, DateTime Deadline, string Status, s
 | DbContext, migraties en seeding | `Data` |
 | Eigen middleware (cookies en foutafhandeling) | `Middleware` |
 | Autorisatie per rol | `[Authorize]` in `Controllers`, menu in `Views/Shared/_Layout.cshtml` |
-| Gebruiksvriendelijkheid (scrollbare tabellen, meldingen bij lege lijsten, actief menu-item) | `table-responsive` en de lege-lijstmeldingen in `Views`, het actieve menu-item in `Views/Shared/_Layout.cshtml` |
+| Gebruiksvriendelijkheid (scrollbare tabellen, meldingen bij lege lijsten, actief menu-item, menu dat op smalle schermen inklapt) | `table-responsive` en de lege-lijstmeldingen in `Views`, het actieve menu-item en het inklappende menu in `Views/Shared/_Layout.cshtml` |
+| Evenementen toevoegen, wijzigen en verwijderen (de lijst staat op het dashboard) | `Controllers/EvenementenController.cs`, `Services/EvenementService.cs`, `Views/Evenementen` en `Views/Shared/_Evenementen.cshtml` |
 | Meertaligheid (nl, en, fr) | `Resources`, `Program.cs`, taalkeuze in `Views/Shared/_Layout.cshtml` en `Controllers/HomeController.cs` |
 | AJAX (opdrachten, studenten, evenementen) | `wwwroot/js/ajax.js`, de partials `_OpdrachtenLijst`, `_StudentenTabel` en `_Evenementen`, `Controllers/HttpRequestExtensions.cs` |
 | Registratie, login, profiel en e-mailverificatie | `Services/AccountService.cs` |

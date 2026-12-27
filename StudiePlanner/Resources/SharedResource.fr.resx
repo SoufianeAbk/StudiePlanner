@@ -159,6 +159,15 @@
   <data name="Dit evenement verwijderen?" xml:space="preserve">
     <value>Supprimer cet événement ?</value>
   </data>
+  <data name="Evenement toevoegen" xml:space="preserve">
+    <value>Ajouter un événement</value>
+  </data>
+  <data name="Evenement bewerken" xml:space="preserve">
+    <value>Modifier l'événement</value>
+  </data>
+  <data name="Terug naar het dashboard" xml:space="preserve">
+    <value>Retour au tableau de bord</value>
+  </data>
   <data name="Voortgang per vak" xml:space="preserve">
     <value>Progression par cours</value>
   </data>
@@ -488,6 +497,12 @@
   </data>
   <data name="Het evenement is verwijderd." xml:space="preserve">
     <value>L'événement a été supprimé.</value>
+  </data>
+  <data name="Het evenement is toegevoegd." xml:space="preserve">
+    <value>L'événement a été ajouté.</value>
+  </data>
+  <data name="Het evenement is gewijzigd." xml:space="preserve">
+    <value>L'événement a été modifié.</value>
   </data>
   <data name="De rollen zijn gewijzigd." xml:space="preserve">
     <value>Les rôles ont été modifiés.</value>

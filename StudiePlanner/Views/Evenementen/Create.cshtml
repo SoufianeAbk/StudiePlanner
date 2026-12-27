@@ -1,0 +1,18 @@
+@model Evenement
+@{
+    ViewData["Title"] = T["Evenement toevoegen"].Value;
+}
+
+<h1>@T["Evenement toevoegen"]</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post">
+            <partial name="_EvenementVelden" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

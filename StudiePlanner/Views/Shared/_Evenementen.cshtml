@@ -37,10 +37,11 @@
                             })
                         }
                     </td>
-                    <td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Evenementen" asp-action="Edit" asp-route-id="@evenement.Id">@T["Bewerken"]</a>
                         @if (evenement.Verlopen)
                         {
-                            <form asp-action="VerwijderEvenement" asp-route-id="@evenement.Id" method="post"
+                            <form asp-controller="Evenementen" asp-action="Delete" asp-route-id="@evenement.Id" method="post" class="d-inline"
                                   data-ajax-actie="#evenementen" data-melding="@T["Het evenement is verwijderd."]"
                                   onsubmit="return confirm('@T["Dit evenement verwijderen?"]')">
                                 <button type="submit" class="btn btn-sm btn-outline-danger">@T["Verwijderen"]</button>
