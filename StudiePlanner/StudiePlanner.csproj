@@ -26,6 +26,7 @@
     <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
     <!-- Vervangt de kwetsbare versie 10.0.2 die andere pakketten meebrengen -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

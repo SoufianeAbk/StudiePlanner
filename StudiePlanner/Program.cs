@@ -2,12 +2,14 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using Serilog;
 using Serilog.Events;
 using StudiePlanner.Data;
@@ -77,7 +79,40 @@ builder.Services
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(enumAlsTekst));
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(enumAlsTekst));
 builder.Services.AddProblemDetails();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    // Zo toont Swagger UI een knop "Authorize" waarmee je het JWT-token invult
+    options.AddDocumentTransformer((document, _, _) =>
+    {
+        document.Components ??= new OpenApiComponents();
+        document.Components.SecuritySchemes = new Dictionary<string, IOpenApiSecurityScheme>
+        {
+            [JwtBearerDefaults.AuthenticationScheme] = new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Vraag een token op met POST /api/auth/login en vul het hier in, zonder 'Bearer'."
+            }
+        };
+        return Task.CompletedTask;
+    });
+
+    // Enkel de acties waarvoor je moet inloggen, krijgen een slotje
+    options.AddOperationTransformer((operation, context, _) =>
+    {
+        var metadata = context.Description.ActionDescriptor.EndpointMetadata;
+        if (metadata.OfType<IAuthorizeData>().Any() && !metadata.OfType<IAllowAnonymous>().Any())
+        {
+            operation.Security ??= [];
+            operation.Security.Add(new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference(JwtBearerDefaults.AuthenticationScheme, context.Document)] = []
+            });
+        }
+        return Task.CompletedTask;
+    });
+});
 
 // De standaardmeldingen van het model binden volgen de gekozen taal
 builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<SharedResource>>((options, T) =>
@@ -133,7 +168,17 @@ app.MapStaticAssets().ShortCircuit();
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}").WithStaticAssets();
 
 if (app.Environment.IsDevelopment())
+{
     app.MapOpenApi();
+
+    // Swagger UI op /swagger toont het OpenAPI-document en laat de API uitproberen
+    app.UseSwaggerUI(options =>
+    {
+        options.DocumentTitle = "StudiePlanner API";
+        options.SwaggerEndpoint("/openapi/v1.json", "StudiePlanner API");
+        options.EnablePersistAuthorization(); // het token blijft staan na een vernieuwing van de pagina
+    });
+}
 
 using (var scope = app.Services.CreateScope())
 {

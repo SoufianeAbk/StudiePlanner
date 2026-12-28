@@ -164,7 +164,15 @@ Een opdracht ziet er zo uit in JSON:
 }
 ```
 
-Tijdens de ontwikkeling staat de volledige OpenAPI-documentatie op https://localhost:7215/openapi/v1.json.
+### Swagger UI
+
+Tijdens de ontwikkeling kun je de API uitproberen in Swagger UI op https://localhost:7215/swagger. De pagina toont alle routes, de modellen en de mogelijke antwoorden.
+
+1. Open `POST /api/auth/login`, klik op **Try it out**, vul je e-mailadres en wachtwoord in en klik op **Execute**.
+2. Kopieer het `token` uit het antwoord, klik rechtsboven op **Authorize** en plak het token, zonder `Bearer`.
+3. Alle acties met een slotje sturen het token nu mee. Het token blijft bewaard als je de pagina vernieuwt en vervalt na 8 uur.
+
+De volledige OpenAPI-documentatie waar Swagger UI op steunt, staat op https://localhost:7215/openapi/v1.json. Beide zijn enkel beschikbaar in de ontwikkelomgeving.
 
 ### Een app koppelen (.NET MAUI)
 
@@ -221,4 +229,5 @@ public record Opdracht(int Id, string Titel, DateTime Deadline, string Status, s
 | LINQ in methodesyntax | `Services/OpdrachtService.cs` |
 | LINQ in querysyntax | `Services/DashboardService.cs`, `Services/StudentService.cs` |
 | REST API | `Controllers/Api` |
+| Swagger UI en OpenAPI-documentatie | `Program.cs` (`AddOpenApi` en `UseSwaggerUI`) |
 | JWT (token aanmaken en controleren) | `Services/TokenService.cs`, `Program.cs` |
